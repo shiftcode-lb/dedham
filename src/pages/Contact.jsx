@@ -277,11 +277,13 @@ export default function Contact() {
             action="/contact/"
             onSubmit={submit}
           >
-            {/* Request vs reservation: matches Terms ("preliminary request"). */}
-            <p className="mb-4 rounded-md border border-teal-100 border-l-4 border-l-teal-600 bg-teal-50 px-3 py-2 text-[13px] pointer-fine:sm:text-xs leading-snug text-slate-700">
-              <strong className="font-semibold text-slate-800">This is a ride request, not a confirmed booking.</strong>{' '}
-              We&apos;ll confirm your ride by phone or text.
-            </p>
+            {/* Intro notice: the team follows up to confirm (Terms: "preliminary request"). */}
+            <div className="mb-4 rounded-md border border-teal-100 border-l-4 border-l-teal-600 bg-teal-50 px-3 py-2 leading-snug">
+              <p className="mb-0.5 text-sm font-semibold text-slate-800">Ready for Your Ride?</p>
+              <p className="text-[13px] pointer-fine:sm:text-xs text-slate-700">
+                Fill out the form below, and our team will contact you to confirm your reservation details.
+              </p>
+            </div>
 
             {/* Section 1 */}
             <FormSection title="01 Passenger Info">
