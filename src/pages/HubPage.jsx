@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import PageMeta from '../components/PageMeta';
 import { hubPages, routePages, townPages } from '../data/landingPages';
 import { SITE_CONTAINER } from '../styles/container';
+import { BUSINESS, TEL_HREF } from '../data/business';
 
 // Index pages that give every town/route page a crawlable inbound link and
 // pass authority from one hub instead of leaving them orphaned.
@@ -48,6 +49,18 @@ export default function HubPage({ path }) {
             </li>
           ))}
         </ul>
+
+        <p className="mt-10 text-[16px] text-charcoal leading-[1.6]">
+          Don&apos;t see your {path === '/routes' ? 'destination' : 'town'}?{' '}
+          <Link to="/contact/" className="font-semibold text-turquoise-dark underline hover:text-turquoise">
+            Send a ride request
+          </Link>{' '}
+          or call{' '}
+          <a href={TEL_HREF} className="font-semibold text-turquoise-dark underline hover:text-turquoise">
+            {BUSINESS.phoneDisplay}
+          </a>
+          .
+        </p>
       </div>
     </section>
   );

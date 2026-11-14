@@ -91,6 +91,19 @@ export default function Services() {
                 >
                   {buttons[index]}
                 </Link>
+
+                {/* Point-to-point covers airport and local rides: link the
+                    route and town pages so this page passes visitors on. */}
+                {index === 0 && (
+                  <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium text-[#b9e2e0] [text-shadow:0_2px_6px_rgba(0,0,0,0.85)]">
+                    <Link to="/routes/" className="underline underline-offset-4 hover:text-white">
+                      Airport routes we cover →
+                    </Link>
+                    <Link to="/service-areas/" className="underline underline-offset-4 hover:text-white">
+                      Towns we serve →
+                    </Link>
+                  </p>
+                )}
               </div>
             </div>
           </article>

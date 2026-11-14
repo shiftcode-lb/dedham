@@ -1,9 +1,12 @@
 // Town landing pages ("own every town the business drives"). Distances and
 // drive times are approximate door-to-Logan figures under normal traffic —
 // they are shown as ranges on the page, never as guarantees.
+// `nearby`: the 6 geographically closest towns that have a page, nearest
+// first. Used only to pick the "Other areas we serve" links on each page.
 export const locations = [
   {
     slug: 'dedham',
+    nearby: ['hyde-park', 'west-roxbury', 'roslindale', 'westwood', 'norwood', 'needham'],
     name: 'Dedham',
     miles: 13,
     minutes: '25–35',
@@ -13,6 +16,7 @@ export const locations = [
   },
   {
     slug: 'norwood',
+    nearby: ['westwood', 'dedham', 'canton', 'walpole', 'sharon', 'medfield'],
     name: 'Norwood',
     miles: 17,
     minutes: '30–40',
@@ -22,6 +26,7 @@ export const locations = [
   },
   {
     slug: 'westwood',
+    nearby: ['norwood', 'dedham', 'dover', 'medfield', 'needham', 'walpole'],
     name: 'Westwood',
     miles: 16,
     minutes: '30–40',
@@ -31,6 +36,7 @@ export const locations = [
   },
   {
     slug: 'needham',
+    nearby: ['wellesley', 'dover', 'west-roxbury', 'dedham', 'westwood', 'roslindale'],
     name: 'Needham',
     miles: 16,
     minutes: '30–40',
@@ -40,6 +46,7 @@ export const locations = [
   },
   {
     slug: 'canton',
+    nearby: ['sharon', 'norwood', 'walpole', 'westwood', 'dedham', 'hyde-park'],
     name: 'Canton',
     miles: 18,
     minutes: '30–40',
@@ -49,6 +56,7 @@ export const locations = [
   },
   {
     slug: 'walpole',
+    nearby: ['sharon', 'medfield', 'norwood', 'westwood', 'canton', 'dover'],
     name: 'Walpole',
     miles: 22,
     minutes: '35–45',
@@ -58,6 +66,7 @@ export const locations = [
   },
   {
     slug: 'sharon',
+    nearby: ['canton', 'walpole', 'norwood', 'westwood', 'medfield', 'dedham'],
     name: 'Sharon',
     miles: 25,
     minutes: '35–50',
@@ -67,6 +76,7 @@ export const locations = [
   },
   {
     slug: 'milton',
+    nearby: ['hyde-park', 'roslindale', 'west-roxbury', 'dedham', 'canton', 'norwood'],
     name: 'Milton',
     miles: 12,
     minutes: '25–35',
@@ -76,6 +86,7 @@ export const locations = [
   },
   {
     slug: 'wellesley',
+    nearby: ['needham', 'dover', 'westwood', 'west-roxbury', 'dedham', 'medfield'],
     name: 'Wellesley',
     miles: 18,
     minutes: '30–45',
@@ -85,6 +96,7 @@ export const locations = [
   },
   {
     slug: 'medfield',
+    nearby: ['dover', 'walpole', 'westwood', 'norwood', 'needham', 'wellesley'],
     name: 'Medfield',
     miles: 22,
     minutes: '35–45',
@@ -94,6 +106,7 @@ export const locations = [
   },
   {
     slug: 'dover',
+    nearby: ['needham', 'wellesley', 'westwood', 'medfield', 'norwood', 'dedham'],
     name: 'Dover',
     miles: 20,
     minutes: '35–45',
@@ -103,6 +116,7 @@ export const locations = [
   },
   {
     slug: 'west-roxbury',
+    nearby: ['roslindale', 'hyde-park', 'dedham', 'needham', 'milton', 'westwood'],
     name: 'West Roxbury',
     miles: 10,
     minutes: '20–35',
@@ -112,6 +126,7 @@ export const locations = [
   },
   {
     slug: 'roslindale',
+    nearby: ['west-roxbury', 'hyde-park', 'dedham', 'milton', 'needham', 'westwood'],
     name: 'Roslindale',
     miles: 9,
     minutes: '20–30',
@@ -121,6 +136,7 @@ export const locations = [
   },
   {
     slug: 'hyde-park',
+    nearby: ['roslindale', 'west-roxbury', 'dedham', 'milton', 'norwood', 'westwood'],
     name: 'Hyde Park',
     miles: 10,
     minutes: '20–30',

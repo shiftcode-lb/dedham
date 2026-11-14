@@ -51,7 +51,30 @@ function townPage(loc) {
     breadcrumbName: loc.name,
     parent: { name: 'Service Areas', path: '/service-areas' },
     service: `Taxi and car service in ${loc.name}, MA`,
+    // Internal links: the nearest towns, plus route pages this page's copy
+    // already mentions (every town's highlights name TF Green; Walpole's
+    // blurb names Gillette Stadium).
+    siblings: loc.nearby.map(locationPath),
+    relatedRoutes: [
+      routePath('logan-to-tf-green-airport'),
+      ...(loc.slug === 'walpole' ? [routePath('gillette-stadium-transportation')] : []),
+    ],
+    ctaHeading: `Need a ride from ${loc.name}?`,
   };
+}
+
+// Meta description kept within ~160 characters so it isn't cut off in
+// search results; the optional sentences are added only while they fit.
+function routeDescription(route) {
+  const extras = [
+    'Flat rate confirmed at booking.',
+    route.kind === 'event' ? 'Available 24/7.' : 'Flight-tracked, 24/7.',
+    `Call ${PHONE}.`,
+  ];
+  return extras.reduce(
+    (text, extra) => (`${text} ${extra}`.length <= 160 ? `${text} ${extra}` : text),
+    route.summary,
+  );
 }
 
 function routePage(route) {
@@ -60,7 +83,7 @@ function routePage(route) {
     type: 'route',
     path: routePath(route.slug),
     title: `${route.title} | Dedham Airport Taxi`,
-    description: `${route.summary} About ${route.miles} miles, ${route.minutes}. Flat-rate, flight-tracked, 24/7. Call ${PHONE}.`,
+    description: routeDescription(route),
     h1: route.title,
     intro: `${route.summary} ${route.notes}`,
     facts: [
@@ -92,6 +115,7 @@ function routePage(route) {
     breadcrumbName: route.name,
     parent: { name: 'Airport Routes', path: '/routes' },
     service: route.title,
+    ctaHeading: `Need a ride to or from ${route.name}?`,
   };
 }
 

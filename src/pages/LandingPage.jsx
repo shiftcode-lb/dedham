@@ -12,10 +12,14 @@ import { SITE_CONTAINER } from '../styles/container';
 // Shared template for every town and route page: real drive time/distance,
 // a quick-facts card, highlights, per-page FAQ (also emitted as FAQPage
 // schema), and internal links to sibling pages.
+const byPath = (path) => landingPages.find((item) => item.path === path);
+
 export default function LandingPage({ page }) {
-  const siblings = landingPages
-    .filter((item) => item.type === page.type && item.path !== page.path)
-    .slice(0, 8);
+  // Town pages link their nearest towns; route pages link every other route.
+  const siblings = page.siblings
+    ? page.siblings.map(byPath).filter(Boolean)
+    : landingPages.filter((item) => item.type === page.type && item.path !== page.path);
+  const relatedRoutes = (page.relatedRoutes || []).map(byPath).filter(Boolean);
   const rates = getRates(page.path);
 
   return (
@@ -42,7 +46,7 @@ export default function LandingPage({ page }) {
 
           <div className="flex flex-wrap gap-4 mb-12">
             <Link to="/contact/" className={BTN_TEAL}>
-              Book a Ride
+              Request a Ride
             </Link>
             <a
               href={TEL_HREF}
@@ -104,6 +108,26 @@ export default function LandingPage({ page }) {
             ))}
           </div>
 
+          {/* Closing CTA: readers who reach the end get a direct path to the form. */}
+          <div className="rounded-xl border border-line bg-white p-6 max-[600px]:p-5 mb-12">
+            <h2 className="font-semibold text-[22px] text-turquoise mb-2">{page.ctaHeading}</h2>
+            <p className="text-[15px] text-muted leading-[1.6] mb-5">
+              Send a ride request and our team will contact you to confirm your reservation details.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/contact/" className={BTN_TEAL}>
+                Request a Ride
+              </Link>
+              <a
+                href={TEL_HREF}
+                className="inline-flex items-center gap-2 text-turquoise-dark text-[16px] font-medium px-4"
+              >
+                <Phone size={18} aria-hidden="true" />
+                781-777-8033
+              </a>
+            </div>
+          </div>
+
           <h2 className="font-semibold text-[22px] text-turquoise mb-4">
             {page.type === 'town' ? 'Other areas we serve' : 'More routes'}
           </h2>
@@ -121,6 +145,20 @@ export default function LandingPage({ page }) {
               </Link>
             </li>
           </ul>
+
+          {relatedRoutes.length > 0 && (
+            <p className="mt-4 text-[15px] text-muted">
+              Related routes:{' '}
+              {relatedRoutes.map((item, index) => (
+                <span key={item.path}>
+                  {index > 0 && ' · '}
+                  <Link to={`${item.path}/`} className="text-turquoise-dark underline hover:text-turquoise">
+                    {item.breadcrumbName}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </section>
     </>

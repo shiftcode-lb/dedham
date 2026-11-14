@@ -9,6 +9,9 @@ export const services = [
     shortTitle: 'Airport Transfers',
     description: 'Seamless, punctual transportation to and from all major regional airports. Flight tracking ensures we are there when you arrive, ready to assist with luggage.',
     homeDescription: 'Reliable transportation to and from Logan Airport, TF Green, and local private aviation hubs.',
+    // The Services page has no airport section, so the airport card links to
+    // the airport route pages instead.
+    homeLink: { to: '/routes/', label: 'See airport routes →' },
     image: airportImg,
   },
   {
