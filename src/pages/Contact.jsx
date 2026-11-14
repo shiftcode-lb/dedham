@@ -183,22 +183,28 @@ export default function Contact() {
       />
       <SchemaMarkup schema={contactSchema} />
 
+      {/*
+        Mobile order: H1 -> form -> intro text + contact details, so the form
+        starts near the top of the screen. Below lg the left column uses
+        `contents`, which lets its children be ordered around the form; at lg
+        it is a normal block again, so the desktop layout is unchanged.
+      */}
       <div
-        className={`${SITE_CONTAINER} grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center`}
+        className={`${SITE_CONTAINER} grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-6 lg:gap-16 items-center`}
       >
         {/* Left Side Content */}
-        <div className="text-white">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4 leading-tight">
+        <div className="text-white contents lg:block">
+          <h1 className="order-1 lg:order-none text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-0 lg:mb-4 leading-tight">
             Book Your Ride
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-200 max-w-lg mb-8 leading-relaxed">
+          <p className="order-3 lg:order-none text-sm sm:text-base text-slate-200 max-w-lg mb-0 lg:mb-8 leading-relaxed">
             Experience the pinnacle of reliable, sophisticated transportation.
             Whether for corporate travel, airport transfers, or a special
             evening, our premium fleet and professional chauffeurs await.
           </p>
 
-          <div className="border-t border-white/20 pt-6 space-y-4">
+          <div className="order-3 lg:order-none border-t border-white/20 pt-6 space-y-4">
             <a
               className="flex items-center gap-3 text-sm font-medium text-slate-200 hover:text-teal-400 transition-colors"
               href={TEL_HREF}
@@ -238,7 +244,7 @@ export default function Contact() {
         {status === 'success' ? (
           <div
             role="status"
-            className="bg-white rounded-xl p-6 sm:p-8 shadow-2xl border border-slate-100 max-w-xl w-full mx-auto text-center"
+            className="order-2 lg:order-none bg-white rounded-xl p-6 sm:p-8 shadow-2xl border border-slate-100 max-w-xl w-full mx-auto text-center"
           >
             <h2 className="text-xl font-semibold text-teal-700 mb-3">Request received</h2>
             <p className="text-sm text-slate-700 leading-relaxed mb-5">
@@ -258,7 +264,7 @@ export default function Contact() {
           </div>
         ) : (
           <form
-            className="bg-white rounded-xl p-6 sm:p-8 shadow-2xl border border-slate-100 max-w-xl w-full mx-auto"
+            className="order-2 lg:order-none bg-white rounded-xl p-6 sm:p-8 shadow-2xl border border-slate-100 max-w-xl w-full mx-auto"
             method="post"
             action="/contact/"
             onSubmit={submit}
