@@ -29,17 +29,10 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
 
-    <!-- Preload the LCP hero image so the browser can fetch it before React
-         renders (this is a client-rendered SPA, so without this the image
-         request wouldn't start until after the JS bundle parses and runs) -->
-    <link
-      rel="preload"
-      as="image"
-      href="/images/hero-1376.webp"
-      imagesrcset="/images/hero-640.webp 640w, /images/hero-1024.webp 1024w, /images/hero-1376.webp 1376w"
-      imagesizes="100vw"
-      fetchpriority="high"
-    />
+    <!-- hero-preload: scripts/postbuild.mjs replaces this marker with a
+         <link rel="preload"> for the hero image on the homepage only, the
+         one page that shows it, so other pages don't fetch it at high
+         priority in competition with their own content. -->
 
    
     <!-- Primary SEO -->
