@@ -62,7 +62,7 @@ const initial = {
 };
 
 const inputClasses =
-  'w-full border border-slate-300 bg-white text-slate-700 px-3 py-2 rounded-md outline-none text-xs sm:text-sm focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all';
+  'w-full border border-slate-300 bg-white text-slate-700 px-3 py-2 rounded-md outline-none text-base pointer-fine:sm:text-sm focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all';
 
 export default function Contact() {
   const [form, setForm] = useState(initial);
@@ -304,7 +304,7 @@ export default function Contact() {
                 <Field label="PHONE NUMBER" htmlFor="phone" required>
                   <div className="flex items-center border border-slate-300 bg-white rounded-md focus-within:border-teal-500 focus-within:ring-1 focus-within:ring-teal-500 transition-all overflow-hidden">
                     <select
-                      className="bg-slate-50 border-r border-slate-200 text-slate-700 px-2 py-2 outline-none text-xs sm:text-sm font-medium cursor-pointer shrink-0 h-full"
+                      className="bg-slate-50 border-r border-slate-200 text-slate-700 px-2 py-2 outline-none text-base pointer-fine:sm:text-sm font-medium cursor-pointer shrink-0 h-full"
                       name="countryCode"
                       aria-label="Phone country code"
                       value={form.countryCode}
@@ -319,7 +319,7 @@ export default function Contact() {
 
                     <input
                       id="phone"
-                      className="w-full bg-transparent text-slate-700 px-3 py-2 outline-none text-xs sm:text-sm"
+                      className="w-full bg-transparent text-slate-700 px-3 py-2 outline-none text-base pointer-fine:sm:text-sm"
                       required
                       type="tel"
                       name="phone"
