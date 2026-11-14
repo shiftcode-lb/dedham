@@ -60,6 +60,7 @@ On touch devices and narrow windows (the `pointer-fine:sm:` variant restores the
 - Submit button: "Submit Request →" became **"Send Ride Request →"**. The sending state, "Sending Request...", is unchanged.
 - Success panel: the heading is now **"Ride request received"**, followed by "**Your ride is not confirmed yet.** Our dispatch team will contact you by phone or text to confirm it." and then "Need it sooner? Call 781-777-8033."
 - The error message is unchanged.
+- *Later revised:* the form note and the success panel now use the positive wording described in section 10.
 
 ---
 
@@ -230,5 +231,38 @@ Screenshots of both builds at every size are in the session scratchpad (`shots/b
 1. **Placeholders are cut off at 768px.** In the two-column layout with 16px text, "(555) 000-0000" and "Street address, city, or airport" are truncated. Fixing this would mean changing the placeholder text (part of the form contract) or going below 16px (which brings back iOS zoom), so it was left. Labels and typed values are not affected.
 2. **The hero is shorter on phones 380px wide and narrower.** It is now about 473px tall instead of 560px, which shows slightly less of the photo. Branding, image, colours and type styles are unchanged.
 3. **The desktop left column is still 26px lower than on the original site.** It is vertically centred against a form that is now 52px taller because of the notice. The form's position is the same as the original.
-4. **Shorter notice wording.** The second sentence now reads "We'll confirm your ride by phone or text." instead of "confirmed only after our dispatch team contacts you…". The bold line still says it is a request, not a confirmed booking. The client should confirm the wording.
+4. ~~**Shorter notice wording.**~~ Superseded by the client-supplied wording in section 10.
 5. Still open from section 5: mixed "Book" and "Request" labels (navigation unchanged), the hero Call button feeding the existing Ads phone conversion, mobile focus order, iPad with a trackpad, and **no test yet on a real iPhone**.
+
+---
+
+## 10. Positive copy for the form notice and success message
+
+**Commits:** `ba522ee` (form notice) and the following commit (success message), on `mobile-booking-phase1`. Nothing was merged, pushed or deployed.
+**Scope:** copy and presentation in `src/pages/Contact.jsx` only. Form fields, values, validation, the submit handler, the EmailJS/Apps Script integration, the payload and analytics/Ads tracking are unchanged. The only new import is the `CircleCheck` icon from `lucide-react`, which was already a dependency.
+
+### 10.1 Changes
+| Where | Before | After |
+| --- | --- | --- |
+| Notice at the top of the form | **"This is a ride request, not a confirmed booking."** We'll confirm your ride by phone or text. | **"Ready for Your Ride?"** (bold heading line) / "Fill out the form below, and our team will contact you to confirm your reservation details." Same teal box with the left accent. |
+| Success panel heading | "Ride request received" | A teal check icon, then **"Thank You!"** with **"Your Ride Request Has Been Received."** on the line below |
+| Success panel body | "**Your ride is not confirmed yet.** Our dispatch team will contact you by phone or text to confirm it." | "Our team will contact you by phone or text to review your ride details and confirm your reservation." |
+| Kept unchanged | "Need it sooner? Call 781-777-8033." (tel link) and the "Submit another request" button | Same |
+
+Both texts still say that the team confirms the reservation after it follows up, so neither implies that a booking is confirmed automatically. This is consistent with Terms §1 ("preliminary request"). The success panel previously showed no customer details, so there were none to keep.
+
+### 10.2 Tests (all passed)
+- `npm run build` passes, and `npm run check` reports 35 URLs with **0 problems**.
+- The static form contract (source and built HTML) is **identical** to the Phase 1 polish contract.
+- The browser regression suite (headless Chrome, 10 page and size combinations) gave the same results as the previous run, except for the expected copy changes:
+  - The full round-trip booking sent the same EmailJS request: the same 21 `template_params`, endpoint and credential hash.
+  - The analytics events on success are the same (`booking_submit`, `generate_lead`, the Ads `conversion`).
+  - Validation on an empty submit, the coupon prefill and the error path are identical.
+  - No console errors and no horizontal overflow at any size.
+  - The success panel renders the new text (reviewed in a screenshot at 390px).
+- Effect on layout: the form notice is about 22px taller than in section 9, which places the desktop left column about 10px lower (now about 36px lower than on the original site). Phone layouts are otherwise unchanged.
+- During testing, EmailJS was intercepted (no emails sent), Google tags were blocked, and no webhook was configured.
+
+### 10.3 Notes
+- The client supplied the new wording. The words "reservation" and "confirm your reservation" now appear on the page, while the navigation still says "Book Now". It is still worth deciding on one set of labels across the site (section 5).
+- Still not tested on a real phone or with real EmailJS delivery.

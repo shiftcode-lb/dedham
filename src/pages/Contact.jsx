@@ -2,7 +2,7 @@ import InstagramIcon from '../components/InstagramIcon';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
-import { Mail, MapPin, Phone, Tag } from 'lucide-react';
+import { CircleCheck, Mail, MapPin, Phone, Tag } from 'lucide-react';
 
 import bg from '../assets/images/real-suburban-airport.webp';
 
@@ -250,10 +250,17 @@ export default function Contact() {
             role="status"
             className="order-2 lg:order-none bg-white rounded-xl p-6 sm:p-8 shadow-2xl border border-slate-100 max-w-xl w-full mx-auto text-center"
           >
-            <h2 className="text-xl font-semibold text-teal-700 mb-3">Ride request received</h2>
+            <CircleCheck size={40} className="mx-auto mb-3 text-teal-600" aria-hidden="true" />
+            {/* Confirmation stays manual: the team follows up before the ride is reserved. */}
+            <h2 className="text-xl font-semibold text-teal-700 mb-3">
+              Thank You!
+              <span className="block text-base text-slate-800 mt-1">
+                Your Ride Request Has Been Received.
+              </span>
+            </h2>
             <p className="text-sm text-slate-700 leading-relaxed mb-3">
-              <strong className="font-semibold">Your ride is not confirmed yet.</strong> Our
-              dispatch team will contact you by phone or text to confirm it.
+              Our team will contact you by phone or text to review your ride details and
+              confirm your reservation.
             </p>
             <p className="text-sm text-slate-700 leading-relaxed mb-5">
               Need it sooner? Call{' '}
