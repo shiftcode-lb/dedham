@@ -28,6 +28,12 @@ function absoluteUrl(path) {
   }
 }
 
+// Page URLs in the canonical trailing-slash form, matching the canonical
+// tags and the sitemap (e.g. /norwood-taxi -> .../norwood-taxi/).
+function pageUrl(path) {
+  return absoluteUrl(path.endsWith('/') ? path : `${path}/`);
+}
+
 const businessCore = {
   '@type': 'TaxiService',
   '@id': `${SITE_URL}/#taxi-service`,
@@ -118,14 +124,14 @@ export const aboutSchema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: 'About Dedham Airport Taxi & Livery',
-  url: absoluteUrl('/about'),
+  url: pageUrl('/about'),
   mainEntity: {
     '@type': 'Organization',
     name: 'Dedham Airport Taxi & Livery',
     description:
       'For over 15 years, Dedham Airport Taxi & Livery has provided executive transport and reliable airport transfers with 24/7 concierge dispatch.',
     telephone: '+1-781-777-8033',
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     image: absoluteUrl(logo),
   },
 };
@@ -144,7 +150,7 @@ export const servicesSchema = {
         '@id': `${SITE_URL}/#taxi-service`
       },
       areaServed: serviceAreas,
-      url: absoluteUrl('/services'),
+      url: pageUrl('/services'),
     },
     {
       '@type': 'Service',
@@ -156,7 +162,7 @@ export const servicesSchema = {
         '@id': `${SITE_URL}/#taxi-service`
       },
       areaServed: serviceAreas,
-      url: absoluteUrl('/services'),
+      url: pageUrl('/services'),
     },
     {
       '@type': 'Service',
@@ -168,7 +174,7 @@ export const servicesSchema = {
         '@id': `${SITE_URL}/#taxi-service`
       },
       areaServed: serviceAreas,
-      url: absoluteUrl('/services'),
+      url: pageUrl('/services'),
     },
   ],
 };
@@ -178,11 +184,11 @@ export const contactSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'Contact Dedham Airport Taxi & Livery',
-  url: absoluteUrl('/contact'),
+  url: pageUrl('/contact'),
   mainEntity: {
     '@type': 'Organization',
     name: 'Dedham Airport Taxi & Livery',
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+1-781-777-8033',
@@ -199,7 +205,7 @@ export const safetySchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Safety First | Dedham Airport Taxi & Livery',
-  url: absoluteUrl('/safety'),
+  url: pageUrl('/safety'),
   description:
     'Vehicle maintenance standards, driver vetting, and safety policies at Dedham Airport Taxi & Livery.',
 };
@@ -209,7 +215,7 @@ export const termsSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Terms and Policies | Dedham Airport Taxi & Livery',
-  url: absoluteUrl('/terms'),
+  url: pageUrl('/terms'),
   description:
     'Booking, cancellation, payment, and privacy policies for Dedham Airport Taxi & Livery.',
 };
@@ -217,7 +223,7 @@ export const termsSchema = {
 // Town and route landing pages — Service + BreadcrumbList + page FAQ, all
 // tied back to the single TaxiService entity defined on the homepage.
 export function buildLandingSchema(page) {
-  const url = absoluteUrl(page.path);
+  const url = pageUrl(page.path);
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -240,7 +246,7 @@ export function buildLandingSchema(page) {
             '@type': 'ListItem',
             position: 2,
             name: page.parent.name,
-            item: absoluteUrl(page.parent.path),
+            item: pageUrl(page.parent.path),
           },
           { '@type': 'ListItem', position: 3, name: page.breadcrumbName, item: url },
         ],

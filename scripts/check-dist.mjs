@@ -17,6 +17,15 @@ for (const loc of locs) {
   if (!existsSync(file)) { fail(`${loc} has no ${file}`); continue; }
   const html = readFileSync(file, 'utf8');
   if (!/<h1[\s>]/.test(html)) fail(`${loc} has no <h1>`);
+  // The page body must be prerendered inside <main>, not outlined into a
+  // hidden Suspense segment after the footer (see src/entry-server.jsx).
+  if (/hidden id="S:/.test(html)) fail(`${loc} has its content in a hidden Suspense segment`);
+  const main = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [])[1] || '';
+  if (!/<h1[\s>]/.test(main)) fail(`${loc} has no <h1> inside <main>`);
+  // Every URL in JSON-LD must use the canonical trailing-slash form.
+  for (const [, url] of html.matchAll(/"(?:url|item|@id)":"(https:\/\/dedhamairporttaxi\.com[^"#]*)"/g)) {
+    if (!new URL(url).pathname.endsWith('/')) fail(`${loc} JSON-LD URL without trailing slash: ${url}`);
+  }
   if (!html.includes(`href="${loc}"`) || !/rel="canonical"/.test(html)) fail(`${loc} canonical mismatch`);
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch { fail(`${loc} has invalid JSON-LD`); }
