@@ -266,3 +266,51 @@ Both texts still say that the team confirms the reservation after it follows up,
 ### 10.3 Notes
 - The client supplied the new wording. The words "reservation" and "confirm your reservation" now appear on the page, while the navigation still says "Book Now". It is still worth deciding on one set of labels across the site (section 5).
 - Still not tested on a real phone or with real EmailJS delivery.
+
+---
+
+## 11. SEO Phase 2, step A (local SEO groundwork)
+
+**Plan:** `SEO_GROWTH_PHASE2.md`, step A (approved). **Branch:** `seo-phase2-step-a` (from `mobile-booking-phase1` at `597e09e`). **Rollback tag:** `pre-seo-phase2-step-a`. Nothing was merged, pushed or deployed. No hosting, redirect, DNS or Cloudflare setting was changed.
+
+### 11.1 Commits
+| Commit | Items | Files |
+| --- | --- | --- |
+| `14b2c31` | SEO-01: page content prerendered inside `<main>` (it was in a hidden `<div>` after the footer on all 35 pages). SEO-02 (repo part): schema and ai-catalog page URLs use the trailing slash. New build checks. | `src/entry-server.jsx`, `scripts/check-dist.mjs`, `src/data/schema.js`, `public/ai-catalog.json`, `public/.well-known/ai-catalog.json`, `public/.well-known/ard.json` |
+| `7af82d5` | SEO-09: the hero image is preloaded on `/` only. SEO-17: the sitemap no longer carries the build date as `lastmod`. | `index.html`, `scripts/postbuild.mjs` |
+| `9ea07a1` | SEO-03: internal links (homepage area list, airport card, Services page, nearest-town links, related routes, all route-to-route links, closing "Request a Ride" CTA on town and route pages, hub-page prompt; the town-page button is relabelled from "Book a Ride" to "Request a Ride"). SEO-06: route meta descriptions ≤ 160 characters; "flight-tracked" removed from the event pages. | `src/data/landingPages.js`, `src/data/locations.js` (`nearby`), `src/data/services.js` (`homeLink`), `src/pages/LandingPage.jsx`, `src/pages/HubPage.jsx`, `src/pages/Services.jsx`, `src/sections/HomeServices.jsx`, `src/sections/ServiceAreas.jsx` |
+
+`src/pages/Contact.jsx`, the EmailJS/Apps Script integration, the analytics code and the navigation are untouched.
+
+### 11.2 Results (built site)
+- **Content inside `<main>`:** 35/35 pages (before 0/35). There is no hidden Suspense segment, and every page has one H1 inside `<main>`.
+- **Schema URLs without the trailing slash:** 0 (before 57 distinct URLs across 31 pages).
+- **Hero preload:** on `/` only (before all 35 pages and `404.html`).
+- **Inbound links from other pages' main content:**
+  - Medfield 1 → 8, Dover 1 → 7, West Roxbury 1 → 7, Roslindale 1 → 6, Hyde Park 1 → 6
+  - Portland 1 → 12, Gillette Stadium 1 → 13, cruise terminal 1 → 12, TF Green 12 → 26
+  - Towns that used to be linked from every town page now receive links only from their neighbours and the homepage: Canton 14 → 6, Milton 14 → 5, Sharon 14 → 4 (Sharon is not on the homepage list because it is missing from `serviceAreas.js`; see SEO-07).
+- **Homepage main-content links:** 2 → 13.
+- **Route descriptions over 160 characters:** 0 (before 12). `/` (181) and `/about/` (174) are still over the limit; they were not in step A.
+- **Lab speed** (headless Chrome, mobile emulation, 4× CPU slowdown, slow 4G, median of 3 runs):
+
+  | Page | Layout shift (CLS) | LCP |
+  | --- | --- | --- |
+  | `/` | 0.891 → **0.021** | 2.8 → 2.6 s |
+  | `/norwood-taxi/` | 0.885 → **0.011** | 1.6 → **0.8 s** |
+  | `/contact/` | 0.886 → **0.012** | See below |
+
+  - Before, the footer was painted first and then pushed down, so every page failed Google's CLS "good" limit of 0.1. They now pass.
+  - On `/contact/` the booking page's 307 KB background photo now finishes downloading at about 4.9 s instead of 5.3 s, because the unused homepage hero is no longer fetched first. The old markup hid that photo from LCP measurement, so its lab LCP looked like 0.9 s; it is now reported honestly as about 5.0 s. Fixing that photo is SEO-10.
+
+### 11.3 Tests (all passed)
+- `npm run build`; `npm run check`: 35 URLs, **0 problems**, including the new checks. Run against the previous build, the same checks report 155 problems, which confirms they detect the old state.
+- Form contract: **identical** to the previous version.
+- Browser regression suite (10 page and size combinations): the booking submission payload, the analytics events, validation, the coupon prefill and the error path are **identical**; no console errors; no horizontal overflow.
+- Extra page check at 390 and 1280 on `/`, `/norwood-taxi/`, `/walpole-taxi/`, `/logan-to-cape-cod/`, `/service-areas/`, `/routes/` and `/services/` (14 combinations): hydrated, one H1 in `<main>`, no console or hydration errors, no overflow.
+- Screenshots reviewed: the homepage area list, the town-page CTA and links, the route links and the Services links.
+
+### 11.4 Notes and limits
+- The nearest-town lists were computed from approximate town-centre coordinates. They only choose which links appear; no distance is displayed.
+- `ai-catalog.json` and its two copies were corrected in place, not merged into one generated file (removing published files was out of scope).
+- SEO-02's edge redirect (`/page` → `/page/`), the cache rule (SEO-13) and the navigation change still need separate approval.
