@@ -62,7 +62,11 @@ const initial = {
 };
 
 const inputClasses =
-  'w-full border border-slate-300 bg-white text-slate-700 px-3 py-2 rounded-md outline-none text-base pointer-fine:sm:text-sm focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all';
+  // Touch devices (and narrow windows) get 16px text and ~48px-tall fields:
+  // under 16px iOS Safari zooms the page on focus, and min-h stops empty
+  // iOS date/time inputs collapsing. Mouse users at >=640px keep the
+  // original compact sizes via the pointer-fine:sm: overrides.
+  'w-full border border-slate-300 bg-white text-slate-700 px-3 py-3 pointer-fine:sm:py-2 min-h-12 pointer-fine:sm:min-h-0 rounded-md outline-none text-base pointer-fine:sm:text-sm focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-all';
 
 export default function Contact() {
   const [form, setForm] = useState(initial);
@@ -304,7 +308,7 @@ export default function Contact() {
                 <Field label="PHONE NUMBER" htmlFor="phone" required>
                   <div className="flex items-center border border-slate-300 bg-white rounded-md focus-within:border-teal-500 focus-within:ring-1 focus-within:ring-teal-500 transition-all overflow-hidden">
                     <select
-                      className="bg-slate-50 border-r border-slate-200 text-slate-700 px-2 py-2 outline-none text-base pointer-fine:sm:text-sm font-medium cursor-pointer shrink-0 h-full"
+                      className="bg-slate-50 border-r border-slate-200 text-slate-700 px-2 py-3 pointer-fine:sm:py-2 outline-none text-base pointer-fine:sm:text-sm font-medium cursor-pointer shrink-0 h-full"
                       name="countryCode"
                       aria-label="Phone country code"
                       value={form.countryCode}
@@ -319,7 +323,7 @@ export default function Contact() {
 
                     <input
                       id="phone"
-                      className="w-full bg-transparent text-slate-700 px-3 py-2 outline-none text-base pointer-fine:sm:text-sm"
+                      className="w-full bg-transparent text-slate-700 px-3 py-3 pointer-fine:sm:py-2 outline-none text-base pointer-fine:sm:text-sm"
                       required
                       type="tel"
                       name="phone"
@@ -495,7 +499,7 @@ export default function Contact() {
               <div className="mt-4">
                 <label
                   htmlFor="roundTrip"
-                  className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer"
+                  className="flex items-center gap-3 pointer-fine:sm:gap-2 min-h-11 pointer-fine:sm:min-h-0 text-base pointer-fine:sm:text-sm font-medium text-slate-700 cursor-pointer"
                 >
                   <input
                     id="roundTrip"
@@ -503,7 +507,7 @@ export default function Contact() {
                     name="roundTrip"
                     checked={form.roundTrip}
                     onChange={update}
-                    className="h-4 w-4 accent-teal-700"
+                    className="h-5 w-5 pointer-fine:sm:h-4 pointer-fine:sm:w-4 accent-teal-700"
                   />
                   Round trip (book my return too)
                 </label>
@@ -582,21 +586,21 @@ export default function Contact() {
                     />
                   </div>
                 </Field>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[13px] pointer-fine:sm:text-[11px] text-slate-500 mt-1">
                   Found a code on Instagram? Enter it and we&apos;ll apply it when we confirm your ride.
                 </p>
               </div>
             </FormSection>
 
             <button
-              className="w-full py-3 cursor-pointer bg-turquoise hover:bg-[#1E5152] text-white font-semibold text-xs tracking-wider uppercase rounded-md transition-all shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 mt-2"
+              className="w-full py-4 pointer-fine:sm:py-3 cursor-pointer bg-turquoise hover:bg-[#1E5152] text-white font-semibold text-sm pointer-fine:sm:text-xs tracking-wider uppercase rounded-md transition-all shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 mt-2"
               type="submit"
               disabled={status === 'sending'}
             >
               {status === 'sending' ? 'Sending Request...' : 'Submit Request →'}
             </button>
 
-            <p className="text-center text-[11px] text-slate-500 mt-3">
+            <p className="text-center text-[13px] pointer-fine:sm:text-[11px] text-slate-500 mt-3">
               By submitting you agree to our{' '}
               <Link className="underline" to="/privacy/">
                 Privacy Policy
@@ -605,7 +609,7 @@ export default function Contact() {
             </p>
 
             {status === 'error' && (
-              <p role="alert" className="text-center text-xs font-medium mt-3 text-red-700">
+              <p role="alert" className="text-center text-sm pointer-fine:sm:text-xs font-medium mt-3 text-red-700">
                 We could not send your request. Please try again or call{' '}
                 <a className="underline" href={TEL_HREF}>
                   781-777-8033
@@ -636,7 +640,7 @@ function Field({ label, htmlFor, required, children }) {
     <div className="block">
       <label
         htmlFor={htmlFor}
-        className="block text-[10px] font-bold tracking-wider text-slate-500 uppercase mb-1"
+        className="block text-xs pointer-fine:sm:text-[10px] font-bold tracking-wider text-slate-500 uppercase mb-1.5 pointer-fine:sm:mb-1"
       >
         {label}
         {required && <span className="text-red-500 ml-1">*</span>}
