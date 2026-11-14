@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { Phone } from 'lucide-react';
 import { SITE_CONTAINER } from '../styles/container';
 import { BTN_TEAL, BTN_OUTLINE } from '../styles/buttons';
+import { BUSINESS, TEL_HREF } from '../data/business';
 
 // Served from /public (stable, unhashed path) instead of a Vite-hashed
 // import so index.html can <link rel="preload"> the exact same URL and the
@@ -31,7 +33,7 @@ export default function Hero() {
 
       {/* Hero Content */}
       <div
-        className={`${SITE_CONTAINER} relative z-10 flex flex-col items-center gap-6 text-center`}
+        className={`${SITE_CONTAINER} relative z-10 flex flex-col items-center gap-6 max-[600px]:gap-4 text-center`}
       >
         <h1 className="font-bold text-[64px] max-[768px]:text-[44px] max-[600px]:text-[38px] max-[380px]:text-[32px] leading-[1.125] max-[600px]:leading-tight tracking-[-0.96px] text-off-white whitespace-nowrap max-[768px]:whitespace-normal">
           Dedham Airport Taxi &<br />
@@ -44,21 +46,34 @@ export default function Hero() {
           transfers, corporate travel, and special occasions.
         </p>
 
-        <div className="flex gap-4 items-center pt-4 max-[600px]:flex-col max-[600px]:w-full">
+        <div className="flex gap-4 items-center pt-4 max-[600px]:pt-2 max-[600px]:flex-col max-[600px]:w-full">
           <Link
             className={`${BTN_TEAL} max-[600px]:w-full`}
             to="/contact/"
           >
-            Book a Ride
+            Request a Ride
           </Link>
 
+          <a
+            className={`${BTN_OUTLINE} gap-2 max-[600px]:w-full`}
+            href={TEL_HREF}
+          >
+            <Phone size={18} aria-hidden="true" />
+            Call {BUSINESS.phoneDisplay}
+          </a>
+        </div>
+
+        {/* Sets expectations: the form sends a request, dispatch confirms it. */}
+        <p className="text-[15px] max-[600px]:text-[14px] leading-[1.5] text-off-white/90">
+          Free, no-obligation quote. We confirm every ride with you by phone or text.
+          <br />
           <Link
-            className={`${BTN_OUTLINE} max-[600px]:w-full`}
+            className="underline underline-offset-4 hover:text-white"
             to="/services/"
           >
-            Explore Our Services
+            Explore our services
           </Link>
-        </div>
+        </p>
       </div>
     </section>
   );
