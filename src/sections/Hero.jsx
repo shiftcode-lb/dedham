@@ -12,7 +12,9 @@ const HERO_SRCSET =
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[650px] max-[1080px]:min-h-[590px] max-[600px]:min-h-[560px] grid place-items-center text-off-white overflow-hidden">
+    // <=380px (e.g. 360x640, 375x667): the hero sizes to its content instead of
+    // a fixed 560px minimum, so every CTA clears the fixed mobile action bar.
+    <section className="relative min-h-[650px] max-[1080px]:min-h-[590px] max-[600px]:min-h-[560px] max-[380px]:min-h-0 max-[380px]:py-6 grid place-items-center text-off-white overflow-hidden">
 
       {/* LCP Hero Image */}
       <img
@@ -33,29 +35,29 @@ export default function Hero() {
 
       {/* Hero Content */}
       <div
-        className={`${SITE_CONTAINER} relative z-10 flex flex-col items-center gap-6 max-[600px]:gap-4 text-center`}
+        className={`${SITE_CONTAINER} relative z-10 flex flex-col items-center gap-6 max-[600px]:gap-4 max-[380px]:gap-3 text-center`}
       >
         <h1 className="font-bold text-[64px] max-[768px]:text-[44px] max-[600px]:text-[38px] max-[380px]:text-[32px] leading-[1.125] max-[600px]:leading-tight tracking-[-0.96px] text-off-white whitespace-nowrap max-[768px]:whitespace-normal">
           Dedham Airport Taxi &<br />
           Car Service
         </h1>
 
-        <p className="max-w-[760px] text-[24px] max-[600px]:text-[16px] leading-[1.25] text-off-white">
+        <p className="max-w-[760px] text-[24px] max-[600px]:text-[16px] max-[380px]:text-[15px] leading-[1.25] text-off-white">
           Reliable 24/7 airport transportation between Dedham, MA and Boston
           Logan International Airport, with professional service for airport
           transfers, corporate travel, and special occasions.
         </p>
 
-        <div className="flex gap-4 items-center pt-4 max-[600px]:pt-2 max-[600px]:flex-col max-[600px]:w-full">
+        <div className="flex gap-4 items-center pt-4 max-[600px]:pt-2 max-[380px]:pt-0 max-[600px]:flex-col max-[380px]:gap-3 max-[600px]:w-full">
           <Link
-            className={`${BTN_TEAL} max-[600px]:w-full`}
+            className={`${BTN_TEAL} max-[600px]:w-full max-[380px]:py-3`}
             to="/contact/"
           >
             Request a Ride
           </Link>
 
           <a
-            className={`${BTN_OUTLINE} gap-2 max-[600px]:w-full`}
+            className={`${BTN_OUTLINE} gap-2 max-[600px]:w-full max-[380px]:py-[11.5px]`}
             href={TEL_HREF}
           >
             <Phone size={18} aria-hidden="true" />
@@ -64,11 +66,12 @@ export default function Hero() {
         </div>
 
         {/* Sets expectations: the form sends a request, dispatch confirms it. */}
-        <p className="text-[15px] max-[600px]:text-[14px] leading-[1.5] text-off-white/90">
+        <p className="text-[15px] max-[600px]:text-[14px] max-[380px]:text-[13px] leading-[1.5] text-off-white/90">
           Free, no-obligation quote. We confirm every ride with you by phone or text.
           <br />
+          {/* inline-block + py-1 gives the text link a >=24px tap target. */}
           <Link
-            className="underline underline-offset-4 hover:text-white"
+            className="inline-block py-1 underline underline-offset-4 hover:text-white"
             to="/services/"
           >
             Explore our services

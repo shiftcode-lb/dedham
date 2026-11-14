@@ -24,6 +24,14 @@
     scroll-behavior: smooth;
   }
 
+  /* Below 768px the fixed Call/Text/Book bar (StickyActionBar) covers the
+     bottom 60px; keep focused/scrolled-to elements clear of it. */
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: calc(60px + env(safe-area-inset-bottom));
+    }
+  }
+
   body {
     background: var(--color-off-white);
     color: var(--color-charcoal);
