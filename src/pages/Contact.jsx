@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import InstagramIcon from '../components/InstagramIcon';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone, Tag } from 'lucide-react';
 
 import bg from '../assets/images/real-suburban-airport.webp';
 
@@ -10,7 +11,7 @@ import SchemaMarkup from '../components/SchemaMarkup';
 import PageMeta from '../components/PageMeta';
 import { contactSchema } from '../data/schema';
 import { SITE_CONTAINER } from '../styles/container';
-import { ADDRESS, BUSINESS, SERVICE_AREA_LABEL, SHOW_ADDRESS, TEL_HREF } from '../data/business';
+import { ADDRESS, BUSINESS, INSTAGRAM_HANDLE, INSTAGRAM_URL, SERVICE_AREA_LABEL, SHOW_ADDRESS, TEL_HREF } from '../data/business';
 import { trackAdsConversion, trackEvent } from '../lib/analytics';
 
 const COUNTRY_CODES = [
@@ -57,6 +58,7 @@ const initial = {
   returnFlightNumber: '',
   childSeat: 'None',
   notes: '',
+  couponCode: '',
 };
 
 const inputClasses =
@@ -65,6 +67,13 @@ const inputClasses =
 export default function Contact() {
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState('idle');
+
+  // Allows links like /contact/?coupon=SAVE25 (e.g. from Instagram) to
+  // prefill the coupon field.
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get('coupon');
+    if (code) setForm((f) => ({ ...f, couponCode: code.trim().toUpperCase().slice(0, 30) }));
+  }, []);
 
   const update = (e) => {
     const { name, value, type, checked } = e.target;
@@ -103,10 +112,28 @@ export default function Contact() {
       return_flight_number: form.roundTrip ? form.returnFlightNumber || 'N/A' : 'N/A',
       child_seat: form.childSeat,
       notes: form.notes || 'N/A',
+      coupon_code: form.couponCode.trim() || 'N/A',
     };
 
     // Dev-only: lets you confirm every field reaches the EmailJS template.
     if (import.meta.env.DEV) console.info('Booking payload', templateParameters);
+
+    // Fire-and-forget: creates the driver's Google Calendar event + reminders.
+    // text/plain + no-cors avoids a preflight; a failure here never blocks
+    // the booking email below.
+    const webhook = import.meta.env.VITE_BOOKING_WEBHOOK_URL;
+    if (webhook) {
+      fetch(webhook, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          ...templateParameters,
+          token: import.meta.env.VITE_BOOKING_WEBHOOK_TOKEN,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    }
 
     try {
       await emailjs.send(
@@ -121,6 +148,7 @@ export default function Contact() {
       trackEvent('booking_submit', {
         service_type: form.serviceType,
         car_type: form.carType,
+        coupon_used: form.couponCode.trim() ? 'yes' : 'no',
       });
       trackEvent('generate_lead', {
         service_type: form.serviceType,
@@ -193,6 +221,16 @@ export default function Contact() {
                 ? `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}`
                 : SERVICE_AREA_LABEL}
             </span>
+
+            <a
+              className="flex items-center gap-3 text-sm font-medium text-slate-200 hover:text-teal-400 transition-colors"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <InstagramIcon size={18} className="text-teal-400 shrink-0" />
+              {INSTAGRAM_HANDLE} — follow for coupon codes
+            </a>
           </div>
         </div>
 
@@ -516,6 +554,31 @@ export default function Contact() {
                     placeholder="Anything else we should know?"
                   />
                 </Field>
+              </div>
+
+              <div className="mt-4">
+                <Field label="COUPON CODE (OPTIONAL)" htmlFor="couponCode">
+                  <div className="relative">
+                    <Tag
+                      size={14}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-teal-600 pointer-events-none"
+                    />
+                    <input
+                      id="couponCode"
+                      className={`${inputClasses} pl-8 uppercase tracking-wider`}
+                      name="couponCode"
+                      value={form.couponCode}
+                      onChange={update}
+                      maxLength={30}
+                      placeholder="Enter code from our Instagram"
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                    />
+                  </div>
+                </Field>
+                <p className="text-[11px] text-slate-500 mt-1">
+                  Found a code on Instagram? Enter it and we&apos;ll apply it when we confirm your ride.
+                </p>
               </div>
             </FormSection>
 

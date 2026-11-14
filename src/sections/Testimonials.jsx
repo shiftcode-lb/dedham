@@ -34,8 +34,8 @@ export default function Testimonials({ home = false }) {
                 }`}
                 key={t.name}
               >
-                {home && (
-                  <div className="flex gap-[3px] text-[#167575] mb-[14px]">
+                {(
+                  <div role="img" aria-label="5 out of 5 stars" className="flex gap-[3px] text-[#167575] mb-[14px]">
                     {[0, 1, 2, 3, 4].map((i) => (
                       <Star key={i} size={11} fill="currentColor" />
                     ))}

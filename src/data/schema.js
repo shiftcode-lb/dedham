@@ -1,7 +1,7 @@
 import logo from '../assets/images/dedham-official-logo.webp';
 import { serviceAreas } from './serviceAreas';
 import { faqs } from './faq';
-import { ADDRESS, BUSINESS, SHOW_ADDRESS } from './business';
+import { ADDRESS, BUSINESS, REVIEW_STATS, SHOW_ADDRESS } from './business';
 
 // Google Business Profile listing + active social profiles, so search
 // engines can confirm this site, the GBP listing, and the social accounts
@@ -81,6 +81,16 @@ const businessCore = {
   },
 
   ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
+
+  ...(REVIEW_STATS && {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: REVIEW_STATS.ratingValue,
+      reviewCount: REVIEW_STATS.reviewCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
+  }),
 };
 
 // Home — primary business identity, plus the on-page FAQ so the same

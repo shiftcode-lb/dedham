@@ -24,3 +24,11 @@ export const SERVICE_AREA_LABEL = 'Boston Metro Area & Logan Airport';
 
 export const TEL_HREF = `tel:${BUSINESS.phoneE164}`;
 export const SMS_HREF = `sms:${BUSINESS.phoneE164}`;
+
+export const INSTAGRAM_URL = 'https://www.instagram.com/dedhamairport/';
+export const INSTAGRAM_HANDLE = '@dedhamairport';
+
+// Set once the real Google Business Profile numbers are known, e.g.
+// { ratingValue: 5.0, reviewCount: 25 }. While null, no AggregateRating
+// markup is emitted (never publish invented review numbers).
+export const REVIEW_STATS = null;

@@ -1,7 +1,8 @@
+import InstagramIcon from './InstagramIcon';
 import { Link, NavLink } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { SITE_CONTAINER } from '../styles/container';
-import { ADDRESS, BUSINESS, SERVICE_AREA_LABEL, SHOW_ADDRESS, TEL_HREF } from '../data/business';
+import { ADDRESS, BUSINESS, INSTAGRAM_HANDLE, INSTAGRAM_URL, SERVICE_AREA_LABEL, SHOW_ADDRESS, TEL_HREF } from '../data/business';
 
 const linkClasses =
   'flex gap-2.5 items-center text-sm text-[#d7dfe0] hover:text-[#65b3b0] transition-colors no-underline [&.active]:text-[#65b3b0]';
@@ -108,6 +109,16 @@ export default function Footer() {
             >
               <Mail size={16} />
               <span>{BUSINESS.email}</span>
+            </a>
+
+            <a
+              className={`${linkClasses} [&_svg]:text-[#65b3b0] [&_svg]:flex-none`}
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <InstagramIcon size={16} />
+              <span>{INSTAGRAM_HANDLE}</span>
             </a>
 
             <div
