@@ -199,7 +199,7 @@ export default function Contact() {
         {/* Left Side Content */}
         <div className="text-white contents lg:block">
           <h1 className="order-1 lg:order-none text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-0 lg:mb-4 leading-tight">
-            Request Your Ride
+            Request a Ride
           </h1>
 
           <p className="order-3 lg:order-none text-sm sm:text-base text-slate-200 max-w-lg mb-0 lg:mb-8 leading-relaxed">
@@ -278,14 +278,14 @@ export default function Contact() {
             onSubmit={submit}
           >
             {/* Request vs reservation: matches Terms ("preliminary request"). */}
-            <p className="mb-6 rounded-md border border-teal-100 bg-teal-50 px-4 py-3 text-sm pointer-fine:sm:text-[13px] leading-relaxed text-slate-700">
+            <p className="mb-4 rounded-md border border-teal-100 border-l-4 border-l-teal-600 bg-teal-50 px-3 py-2 text-[13px] pointer-fine:sm:text-xs leading-snug text-slate-700">
               <strong className="font-semibold text-slate-800">This is a ride request, not a confirmed booking.</strong>{' '}
-              Your ride is confirmed only after our dispatch team contacts you by phone or text.
+              We&apos;ll confirm your ride by phone or text.
             </p>
 
             {/* Section 1 */}
             <FormSection title="01 Passenger Info">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-end gap-4">
                 <Field label="FULL NAME" htmlFor="name" required>
                   <input
                     id="name"
@@ -314,7 +314,7 @@ export default function Contact() {
                 </Field>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-end gap-4 mt-4">
                 <Field label="PHONE NUMBER" htmlFor="phone" required>
                   <div className="flex items-center border border-slate-300 bg-white rounded-md focus-within:border-teal-500 focus-within:ring-1 focus-within:ring-teal-500 transition-all overflow-hidden">
                     <select
@@ -365,7 +365,7 @@ export default function Contact() {
 
             {/* Section 2 */}
             <FormSection title="02 Trip Details">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-end gap-4">
                 <Field label="PICK-UP LOCATION" htmlFor="pickupLocation" required>
                   <AddressInput
                     id="pickupLocation"
@@ -391,7 +391,7 @@ export default function Contact() {
                 </Field>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-end gap-4 mt-4">
                 <Field label="PICKUP DATE" htmlFor="pickupDate" required>
                   <input
                     id="pickupDate"
@@ -417,7 +417,7 @@ export default function Contact() {
                 </Field>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-end gap-4 mt-4">
                 <Field label="PICKUP FLIGHT NUMBER (OPTIONAL)" htmlFor="flightNumber">
                   <input
                     id="flightNumber"
@@ -441,7 +441,7 @@ export default function Contact() {
                 </Field>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-end gap-4 mt-4">
                 <Field label="NUMBER OF PASSENGERS" htmlFor="passengers" required>
                   <input
                     id="passengers"
@@ -471,7 +471,7 @@ export default function Contact() {
                 </Field>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 sm:items-end gap-4 mt-4">
                 <Field label="CAR TYPE" htmlFor="carType" required>
                   <select
                     id="carType"
@@ -524,7 +524,7 @@ export default function Contact() {
               </div>
 
               {form.roundTrip && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 sm:items-end gap-4 mt-4">
                   <Field label="RETURN DATE" htmlFor="returnDate" required>
                     <input
                       id="returnDate"
