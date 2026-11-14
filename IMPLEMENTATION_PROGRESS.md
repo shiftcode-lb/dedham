@@ -16,10 +16,14 @@
 | 3 | Fix iOS input zoom (font sizes) | `aa73fbc` | Done |
 | 4 | Form spacing, labels and touch targets | `734098b` | Done |
 | 5 | Make clear the form is a ride request, not a confirmed booking | `84dec8e` | Done |
+| P1 | UI polish: contact heading, compact notice, form row alignment | `73e1d61` | Done (see §9) |
+| P2 | UI polish: hero CTAs clear of the mobile action bar | `3acad3e` | Done (see §9) |
 
-**Files changed (2):** `src/sections/Hero.jsx` and `src/pages/Contact.jsx`. The total diff against the rollback tag is 62 lines added and 27 removed.
+**Files changed (3):** `src/sections/Hero.jsx`, `src/pages/Contact.jsx` and `src/styles/tailwind.css` (polish only). The total diff against the rollback tag is 84 lines added and 38 removed.
 
 **Not changed (verified with `git diff pre-mobile-booking-phase1..HEAD`):** `.env`, `apps-script/`, `src/lib/` (analytics), `src/App.jsx`, `src/components/` (navigation, sticky bar, AddressInput), `src/data/`, `index.html`, `scripts/`, `public/`, `package.json` and `package-lock.json`.
+
+> Sections 2–8 describe Phase 1 as first implemented. Section 9 records the later UI polish, which changed the contact H1 to **"Request a Ride"** and shortened the request notice. Where the two differ, section 9 is current.
 
 ---
 
@@ -137,15 +141,11 @@ Screenshots of both builds at every size are in the session scratchpad (`shots/b
 
 ## 5. Remaining risks and review items
 
-1. **Desktop differences caused by the new wording.**
-   - At 1280px the H1 "Request Your Ride" wraps to two lines. "Book Your Ride" fitted on one.
-   - The new notice box makes the form about 90px taller. The left column is vertically centred against the form, so it sits about 76px lower.
-   - Field sizes, columns and navigation are unchanged.
-   - *Option:* use a shorter H1 such as "Request a Ride", or accept the wrap.
+1. ~~**Desktop differences caused by the new wording.**~~ **Resolved in §9.** The H1 is now "Request a Ride" and fits on one line at every width. The notice is more compact, so the left column now sits 26px lower than on the original site (it was 76px lower).
 2. **CTA wording is now mixed.** The hero and form say "Request", while the navbar ("BOOK NOW"), the sticky bar ("Book"), the promo banner ("Book Now") and the `/contact/` page title ("Book a Ride") still say "Book". This was left as it is because navigation was out of scope. Align it in a later phase.
 3. **The hero Call button feeds an existing, inflated conversion.** The new `tel:` link goes through the existing delegated click listener in `App.jsx`. That fires `click_to_call` (with `location: "body"`, since no tracking attribute was added, to avoid changing analytics), `phone_call_click` and the Google Ads `phoneCall` conversion. Expect more "phone call" conversions in Ads. **These are taps, not bookings** (audit `TRK-02`).
 4. **Focus and reading order on mobile.** Below `lg` the DOM order (H1, intro, contact links, form) differs from the visual order (H1, form, intro, contact links). For keyboard and screen-reader users the order is still logical, but it doesn't match the screen. Desktop is unaffected.
-5. **A small overlap on 375×667.** On first load, the bottom 9px of the "Explore our services" text link sits under the fixed sticky bar until the user scrolls. Both CTA buttons are fully visible.
+5. ~~**A small overlap on 375×667.**~~ **Resolved in §9.** The link was covered by 9px at 375×667 and by 46px at 360×640. Every hero button and link now sits at least 27px above the bar at 360×640 and at least 54px above it at 375×667.
 6. **iPad with a trackpad.** When the main pointer is a trackpad (`pointer: fine`) and the width is 640px or more, inputs stay at 14px, so iOS may still zoom. This is uncommon, and the behaviour there is the same as before.
 7. **The wording must stay true.** "We confirm every ride with you by phone or text" and "confirmed only after our dispatch team contacts you" describe the current process (success message, Terms §1). The Terms page also mentions WhatsApp, so the client should confirm the wording. **Once this ships, the business must contact every requester, because the site now promises it.**
 8. **Pre-existing issues that remain** (see `DEDHAM_WEBSITE_AUDIT.md`): `.env` is tracked in git, the form has no spam protection, the `dist/` files are tracked and stale, and `npm ci` warns about a deprecated `glob` dependency.
@@ -179,3 +179,56 @@ Screenshots of both builds at every size are in the session scratchpad (`shots/b
 3. Send one real end-to-end test request with dispatch aware, then delete the test email (and the Calendar event, if the webhook is enabled).
 4. Decide on review items 1 and 2: the H1 wording and aligning the "Book"/"Request" labels.
 5. With your approval: merge to `main`, push, and deploy through Render.
+
+---
+
+## 9. UI polish (before merge)
+
+**Commits:** `73e1d61` (contact page) and `3acad3e` (hero and mobile bar), on the same branch. Nothing was merged, pushed or deployed.
+**Scope:** layout and copy classes only. The form fields, values, validation, submit handler, EmailJS/Apps Script integration, payload and Google Ads tracking are unchanged, and no new features or dependencies were added.
+
+### 9.1 Visual fixes
+
+| # | Issue | Fix | File |
+| --- | --- | --- | --- |
+| 1 | The desktop contact H1 "Request Your Ride" wrapped to two lines. It also wrapped at 360 and 375. | The H1 is now **"Request a Ride"**. It is the same length as the original "Book Your Ride", matches the hero button, and fits on **one line at all 5 sizes**. Font size and weight are unchanged. | `src/pages/Contact.jsx` |
+| 2 | The request notice pushed the layout down: 92px on desktop and 164px at 360/375, including its margin. | It keeps the teal box and the bold lead line **"This is a ride request, not a confirmed booking."**, adds a 4px teal left accent so it stays prominent, and gets tighter padding (`px-3 py-2`), a smaller margin (`mb-4`) and a shorter second sentence: *"We'll confirm your ride by phone or text."* Height including margin is now **67px on desktop, 70px at 768 and 88px at 360–390**. | `src/pages/Contact.jsx` |
+| 2b | With 12px labels at 768px, "PICKUP FLIGHT NUMBER (OPTIONAL)" and "RETURN FLIGHT (OPTIONAL)" wrap, which pushed those inputs lower than the ones beside them. The return-trip offset already existed on the original site. | Two- and three-column form rows now bottom-align (`sm:items-end`), so inputs line up even when a label wraps. On desktop, where labels fit on one line, nothing changes. | `src/pages/Contact.jsx` |
+| 3 | At 375×667 the sticky Call/Text/Book bar covered "Explore our services" by 9px; at 360×640 it covered it by 46px. | Only at **380px and below**: the hero sizes to its content (`min-h-0 py-6`) instead of a fixed 560px; gaps go from 16px to 12px; button padding is slightly smaller (buttons stay **48–49px** tall); the hero text is 15px and the line under the buttons 13px. The services link is `inline-block py-1`, a **28px** tap target instead of about 18px. Layouts at 390px, tablet and desktop are unchanged. | `src/sections/Hero.jsx` |
+| 3b | Keyboard focus, or scrolling to an element, could leave it hidden under the fixed bar. | Below 768px, `html { scroll-padding-bottom: calc(60px + env(safe-area-inset-bottom)) }` keeps focused and scrolled-to elements above the bar. | `src/styles/tailwind.css` |
+
+### 9.2 Results at 360, 375, 390, 768 and 1280px
+
+| Measure | 360×640 | 375×667 | 390×844 | 768×1024 | 1280×900 |
+| --- | --- | --- | --- | --- | --- |
+| Hero links above the sticky bar (px clearance: Request / Call / Services) | 166 / 105 / **27** (was −46) | 193 / 132 / **54** (was −9) | 311 / 238 / 151 | no bar | no bar |
+| Any hero link obscured (`elementFromPoint` test) | No | No | No | No | No |
+| Contact H1 lines | **1** (was 2) | **1** (was 2) | 1 | 1 | **1** (was 2) |
+| Form top on mobile (original → now) | 572 → **221** | 572 → **221** | 572 → **221** | 583 → **262** | 182 → 182 |
+| Desktop left column compared with the original site | — | — | — | — | **+26px** (Phase 1: +76px) |
+| Form rows aligned (round trip open and closed) | Yes | Yes | Yes | **Yes** (Phase 1 and original: No) | **Yes** (original: No) |
+| Horizontal overflow | None | None | None | None | None |
+
+### 9.3 Tests run after the polish (all passed)
+- `npm run build`: pass, with 35 routes and 404.html prerendered.
+- `npm run check`: 35 sitemap URLs, **0 problems**.
+- Static form contract against the rollback tag: **source equal and built equal** (all controls, options, defaults, the 21 payload keys, the analytics calls, and the hashes of the submit, change and coupon handlers).
+- CSS: all new utility classes are emitted, and `scroll-padding-bottom` is present.
+- Browser regression suite (headless Chrome, 10 page and size combinations, original vs polished build). **16 of 16 checks passed:**
+  - EmailJS POST endpoint, request keys and credentials (compared by hash only) are identical. The **21 `template_params` are byte-identical** for a full round-trip booking.
+  - Analytics events on success are identical (`booking_submit`, `generate_lead`, the Ads `conversion`).
+  - Validation on an empty submit is identical (same 7 required fields, no request sent).
+  - The `?coupon=` prefill and the EmailJS error path are identical (alert shown, no conversions fired).
+  - No console errors or hydration warnings, and no horizontal overflow.
+  - Every hero link is in the first screen and not covered: at least 24px above the bar at 360, 375 and 390, and buttons at least 44px tall.
+  - The contact H1 is on one line at all sizes, and the form rows are aligned at all sizes.
+  - Desktop form fonts and field heights are identical to the original; touch inputs are 16px.
+- Screenshots of the original, Phase 1 and polished builds were reviewed for all 5 sizes on both pages.
+- During testing, EmailJS was intercepted (no emails sent), Google tags were blocked (no analytics sent), and no webhook was configured (no Calendar events).
+
+### 9.4 Remaining limitations
+1. **Placeholders are cut off at 768px.** In the two-column layout with 16px text, "(555) 000-0000" and "Street address, city, or airport" are truncated. Fixing this would mean changing the placeholder text (part of the form contract) or going below 16px (which brings back iOS zoom), so it was left. Labels and typed values are not affected.
+2. **The hero is shorter on phones 380px wide and narrower.** It is now about 473px tall instead of 560px, which shows slightly less of the photo. Branding, image, colours and type styles are unchanged.
+3. **The desktop left column is still 26px lower than on the original site.** It is vertically centred against a form that is now 52px taller because of the notice. The form's position is the same as the original.
+4. **Shorter notice wording.** The second sentence now reads "We'll confirm your ride by phone or text." instead of "confirmed only after our dispatch team contacts you…". The bold line still says it is a request, not a confirmed booking. The client should confirm the wording.
+5. Still open from section 5: mixed "Book" and "Request" labels (navigation unchanged), the hero Call button feeding the existing Ads phone conversion, mobile focus order, iPad with a trackpad, and **no test yet on a real iPhone**.
