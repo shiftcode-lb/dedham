@@ -199,7 +199,7 @@ export default function Contact() {
         {/* Left Side Content */}
         <div className="text-white contents lg:block">
           <h1 className="order-1 lg:order-none text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-0 lg:mb-4 leading-tight">
-            Book Your Ride
+            Request Your Ride
           </h1>
 
           <p className="order-3 lg:order-none text-sm sm:text-base text-slate-200 max-w-lg mb-0 lg:mb-8 leading-relaxed">
@@ -250,9 +250,13 @@ export default function Contact() {
             role="status"
             className="order-2 lg:order-none bg-white rounded-xl p-6 sm:p-8 shadow-2xl border border-slate-100 max-w-xl w-full mx-auto text-center"
           >
-            <h2 className="text-xl font-semibold text-teal-700 mb-3">Request received</h2>
+            <h2 className="text-xl font-semibold text-teal-700 mb-3">Ride request received</h2>
+            <p className="text-sm text-slate-700 leading-relaxed mb-3">
+              <strong className="font-semibold">Your ride is not confirmed yet.</strong> Our
+              dispatch team will contact you by phone or text to confirm it.
+            </p>
             <p className="text-sm text-slate-700 leading-relaxed mb-5">
-              We&apos;ll confirm by phone or text shortly. Need it now? Call{' '}
+              Need it sooner? Call{' '}
               <a className="font-semibold text-teal-700 underline" href={TEL_HREF}>
                 781-777-8033
               </a>
@@ -273,6 +277,12 @@ export default function Contact() {
             action="/contact/"
             onSubmit={submit}
           >
+            {/* Request vs reservation: matches Terms ("preliminary request"). */}
+            <p className="mb-6 rounded-md border border-teal-100 bg-teal-50 px-4 py-3 text-sm pointer-fine:sm:text-[13px] leading-relaxed text-slate-700">
+              <strong className="font-semibold text-slate-800">This is a ride request, not a confirmed booking.</strong>{' '}
+              Your ride is confirmed only after our dispatch team contacts you by phone or text.
+            </p>
+
             {/* Section 1 */}
             <FormSection title="01 Passenger Info">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -597,7 +607,7 @@ export default function Contact() {
               type="submit"
               disabled={status === 'sending'}
             >
-              {status === 'sending' ? 'Sending Request...' : 'Submit Request →'}
+              {status === 'sending' ? 'Sending Request...' : 'Send Ride Request →'}
             </button>
 
             <p className="text-center text-[13px] pointer-fine:sm:text-[11px] text-slate-500 mt-3">
