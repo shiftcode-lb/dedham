@@ -181,7 +181,7 @@ export default function Contact() {
       }}
     >
       <PageMeta
-        title="Book a Ride | Contact Dedham Airport Taxi & Livery"
+        title="Request a Ride | Contact Dedham Airport Taxi & Livery"
         description="Book your airport taxi or car service in Dedham, MA. Call 781-777-8033 or request a ride online for 24/7 reliable transportation to Boston Logan Airport."
         path="/contact"
       />

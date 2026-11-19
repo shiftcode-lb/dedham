@@ -107,8 +107,10 @@ export default function Navbar() {
           <Link
             className="hover:bg-[#1E5152] inline-flex items-center justify-center bg-turquoise text-white text-[11px] font-semibold tracking-[0.08em] py-[12px] px-[18px] rounded-lg whitespace-nowrap"
             to="/contact/"
+            aria-label="Request a ride"
           >
-            BOOK NOW
+            {/* Short label: "REQUEST A RIDE" overlaps the centred menu at 1081–1100px and 1280px+. */}
+            REQUEST
           </Link>
         </div>
 
@@ -160,7 +162,7 @@ export default function Navbar() {
         to="/contact/"
         onClick={() => setOpen(false)}
       >
-        BOOK NOW
+        REQUEST A RIDE
       </Link>
     </nav>
   </div>

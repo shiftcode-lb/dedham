@@ -8,7 +8,7 @@
   "entries": [
     {
       "identifier": "urn:air:dedhamairporttaxi.com:page:booking",
-      "displayName": "Book a Ride - Dedham Airport Taxi & Livery",
+      "displayName": "Request a Ride - Dedham Airport Taxi & Livery",
       "type": "text/html",
       "url": "https://dedhamairporttaxi.com/contact/",
       "description": "Online reservation form for airport taxi and car service to and from Boston Logan Airport, serving Dedham, MA and the surrounding Boston area.",

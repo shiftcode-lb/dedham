@@ -19,7 +19,7 @@ export const services = [
     id: 'corporate',
     number: '02',
     title: 'Corporate Travel',
-    shortTitle: 'Corporate Accounts',
+    shortTitle: 'Corporate Travel',
     description: 'Dedicated executive accounts offering streamlined booking, discreet service, and luxurious, mobile-office environments for busy professionals on the move.',
     homeDescription: 'Streamlined booking and billing for businesses requiring frequent, dependable executive transport.',
     homeLink: { to: '/services/#corporate', label: 'Corporate travel →' },
@@ -45,7 +45,7 @@ export const servicePanels = [
     id: 'point-to-point',
     title: 'Point to Point Transportation',
     text: 'Reliable and convenient local and airport transportation. We are committed to providing the best possible experience of your ride from A to B, whether it’s a simple corporate transfer, Prom, or a night out on the town.',
-    button: 'BOOK POINT TO POINT',
+    button: 'REQUEST POINT TO POINT',
   },
   {
     id: 'night-out',

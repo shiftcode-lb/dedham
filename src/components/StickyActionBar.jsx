@@ -5,7 +5,7 @@ import { TEL_HREF, WHATSAPP_HREF } from '../data/business';
 const itemClasses =
   'flex flex-1 flex-col items-center justify-center gap-0.5 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-white no-underline';
 
-// Fixed Call / WhatsApp / Book bar for phones. App adds matching bottom padding
+// Fixed Call / WhatsApp / Request bar for phones. App adds matching bottom padding
 // so it never covers the footer.
 export default function StickyActionBar() {
   return (
@@ -28,9 +28,9 @@ export default function StickyActionBar() {
         <MessageCircle size={20} aria-hidden="true" />
         WhatsApp
       </a>
-      <Link className={itemClasses} to="/contact/" aria-label="Book a ride">
+      <Link className={itemClasses} to="/contact/" aria-label="Request a ride">
         <CalendarCheck size={20} aria-hidden="true" />
-        Book
+        Request
       </Link>
     </nav>
   );

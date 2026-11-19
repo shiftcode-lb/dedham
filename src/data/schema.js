@@ -3,7 +3,7 @@ import { areaPlace, findServiceArea, serviceAreas } from './serviceAreas';
 import { faqs, serviceFaqs } from './faq';
 import { servicePanels, services } from './services';
 import { hubPages } from './landingPages';
-import { ADDRESS, BUSINESS, INSTAGRAM_URL, REVIEW_STATS, SHOW_ADDRESS } from './business';
+import { ADDRESS, ADDRESS_LINE, BUSINESS, INSTAGRAM_URL, REVIEW_STATS, SHOW_ADDRESS } from './business';
 
 // Structured data (JSON-LD) for every page.
 //
@@ -58,8 +58,6 @@ const businessNode = {
   url: `${SITE_URL}/`,
   image: absoluteUrl(logo),
   logo: absoluteUrl(logo),
-  hasMap:
-    'https://www.google.com/maps/search/?api=1&query=3+Allied+Dr+Ste+303+Dedham+MA+02026',
 
   telephone: TELEPHONE,
   email: BUSINESS.email,
@@ -71,6 +69,8 @@ const businessNode = {
   // geo: { '@type': 'GeoCoordinates', latitude, longitude }. Not guessed.
 
   ...(SHOW_ADDRESS && {
+    // Map link built from the same address (only when the address is shown).
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_LINE)}`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: ADDRESS.street,

@@ -1,3 +1,5 @@
+import { BASED_AT } from './business.js';
+
 // Town landing pages ("own every town the business drives"). Distances and
 // drive times are approximate door-to-Logan figures under normal traffic —
 // they are shown as ranges on the page, never as guarantees.
@@ -11,7 +13,7 @@ export const locations = [
     miles: 13,
     minutes: '25–35',
     blurb:
-      'Our office is at 3 Allied Drive in Dedham, so this is the town we know best — from Dedham Square and Legacy Place to the Route 1 and I-95 business corridor.',
+      `Our office is ${BASED_AT}, so this is the town we know best — from Dedham Square and Legacy Place to the Route 1 and I-95 business corridor.`,
     landmarks: ['Dedham Square', 'Legacy Place', 'Dedham Corporate Center', 'Endicott Estate'],
   },
   {

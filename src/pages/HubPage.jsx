@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import PageMeta from '../components/PageMeta';
 import { hubPages, routePages, townPages } from '../data/landingPages';
 import { SITE_CONTAINER } from '../styles/container';
-import { BUSINESS, TEL_HREF } from '../data/business';
+import { BASED_AT, BUSINESS, TEL_HREF } from '../data/business';
 
 // Index pages that give every town/route page a crawlable inbound link and
 // pass authority from one hub instead of leaving them orphaned.
@@ -10,7 +10,7 @@ const HUBS = {
   '/service-areas': {
     h1: 'Service Areas Near Dedham, MA',
     intro:
-      'Dedham Airport Taxi & Livery is based at 3 Allied Drive in Dedham and provides 24/7 airport transfers and local car service to the towns below.',
+      `Dedham Airport Taxi & Livery is based ${BASED_AT}, and provides 24/7 airport transfers and local car service to the towns below.`,
     items: townPages,
   },
   '/routes': {

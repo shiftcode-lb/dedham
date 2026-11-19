@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { locations, locationPath } from '../src/data/locations.js';
 import { pageAreas, serviceAreas } from '../src/data/serviceAreas.js';
+import { ADDRESS } from '../src/data/business.js';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const locs = [...readFileSync(join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -71,6 +72,18 @@ for (const loc of locs) {
     }
   }
   if (/<h1[^>]*class="[^"]*sr-only/.test(html)) fail(`${loc} has a visually hidden H1`);
+
+  // GEO-06 consistency: one business name, one address, one booking label.
+  if (/Dedham Livery/.test(html)) fail(`${loc} uses the name "Dedham Livery"`);
+  for (const [, street] of html.matchAll(/(\d+ Allied D[^,<"]*)/g)) {
+    if (street !== ADDRESS.street) fail(`${loc} has an address that differs from ADDRESS: "${street}"`);
+  }
+  for (const [, label] of html.matchAll(/<a\b[^>]*href="\/contact\/"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const text = label.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/^(book now|book a ride|book|reserve a vehicle|book point to point)$/i.test(text)) {
+      fail(`${loc} has a booking link labelled "${text}" (use "Request a Ride")`);
+    }
+  }
 }
 if (!existsSync(join(dist, '404.html'))) fail('missing 404.html');
 

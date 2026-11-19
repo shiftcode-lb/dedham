@@ -16,9 +16,14 @@ export const ADDRESS = {
 };
 
 // Set to false if the client decides to run as a service-area business and
-// hide the street address; the footer, contact page and schema all follow.
-// (Town/route page copy mentions "3 Allied Drive" in landingPages.js.)
+// hide the street address; the footer, contact page, schema and every copy
+// mention below (BASED_AT) all follow.
 export const SHOW_ADDRESS = true;
+
+// Full one-line address, and the "based at …" phrase used in page copy, so
+// every mention of the office is built from ADDRESS and obeys SHOW_ADDRESS.
+export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}`;
+export const BASED_AT = SHOW_ADDRESS ? `at ${ADDRESS_LINE}` : `in ${ADDRESS.city}, ${ADDRESS.region}`;
 
 export const SERVICE_AREA_LABEL = 'Boston Metro Area & Logan Airport';
 

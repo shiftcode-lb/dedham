@@ -40,7 +40,7 @@ export default function About() {
             </p>
 
             <Link className={BTN_BROWN} to="/contact/">
-              Reserve a Vehicle
+              Request a Ride
             </Link>
           </div>
 
@@ -71,7 +71,7 @@ export default function About() {
 
           <div>
             <p className="text-[16px] font-medium text-[#2C3E50]">
-              For over a decade, Dedham Livery has set the standard for executive
+              For over a decade, Dedham Airport Taxi &amp; Livery has set the standard for executive
               transport and reliable airport transfers. We believe that a journey
               should be as calm and structured as the destination.
             </p>

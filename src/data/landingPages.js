@@ -1,5 +1,6 @@
 import { locations, locationPath } from './locations.js';
 import { routes, routePath } from './routes.js';
+import { BASED_AT } from './business.js';
 
 // One flat list of every town + route landing page, so the router, the
 // sitemap/prerender build script, and the hub pages all read from the same
@@ -45,7 +46,7 @@ function townPage(loc) {
       },
       {
         question: `Is there an airport taxi near me in ${loc.name}?`,
-        answer: `Yes. Dedham Airport Taxi & Livery is based at 3 Allied Drive in Dedham and serves ${loc.name} 24/7. Book online or call ${PHONE}.`,
+        answer: `Yes. Dedham Airport Taxi & Livery is based ${BASED_AT}, and serves ${loc.name} 24/7. Book online or call ${PHONE}.`,
       },
     ],
     breadcrumbName: loc.name,
