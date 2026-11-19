@@ -24,6 +24,11 @@ export const SERVICE_AREA_LABEL = 'Boston Metro Area & Logan Airport';
 
 export const TEL_HREF = `tel:${BUSINESS.phoneE164}`;
 export const SMS_HREF = `sms:${BUSINESS.phoneE164}`;
+// WhatsApp chat on the business number (confirmed by the owner to be the
+// official WhatsApp number). wa.me takes the number in international format
+// without "+"; it opens the WhatsApp app when installed. WhatsApp has no
+// link that starts a voice call, so calls stay on TEL_HREF.
+export const WHATSAPP_HREF = `https://wa.me/${BUSINESS.phoneE164.replace('+', '')}`;
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/dedhamairport/';
 export const INSTAGRAM_HANDLE = '@dedhamairport';

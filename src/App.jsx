@@ -61,18 +61,24 @@ function linkLocation(link) {
   return 'body';
 }
 
-// Delegated click listener so every tel: and sms: link on the site reports
-// a call/text-intent event without each one needing its own onClick handler.
+// Delegated click listener so every tel:, sms: and wa.me link on the site
+// reports a call/text/WhatsApp-intent event without each one needing its own onClick handler.
 // `phone_call_click` is the older event name, kept so existing GA4/Ads
 // reports keep working alongside `click_to_call`.
 function CallTracking() {
   useEffect(() => {
     const handleClick = (event) => {
-      const link = event.target.closest('a[href^="tel:"], a[href^="sms:"]');
+      const link = event.target.closest('a[href^="tel:"], a[href^="sms:"], a[href^="https://wa.me/"]');
       if (!link) return;
 
       const href = link.getAttribute('href');
       const location = linkLocation(link);
+
+      // WhatsApp chat: GA4 event only (no Google Ads conversion).
+      if (href.startsWith('https://wa.me/')) {
+        trackEvent('click_to_whatsapp', { location, page_path: window.location.pathname });
+        return;
+      }
 
       if (href.startsWith('sms:')) {
         trackEvent('click_to_text', { location, page_path: window.location.pathname });

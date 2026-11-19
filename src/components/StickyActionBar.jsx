@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { MessageSquare, Phone, CalendarCheck } from 'lucide-react';
-import { SMS_HREF, TEL_HREF } from '../data/business';
+import { MessageCircle, Phone, CalendarCheck } from 'lucide-react';
+import { TEL_HREF, WHATSAPP_HREF } from '../data/business';
 
 const itemClasses =
   'flex flex-1 flex-col items-center justify-center gap-0.5 py-2.5 text-[12px] font-semibold tracking-[0.04em] text-white no-underline';
 
-// Fixed Call / Text / Book bar for phones. App adds matching bottom padding
+// Fixed Call / WhatsApp / Book bar for phones. App adds matching bottom padding
 // so it never covers the footer.
 export default function StickyActionBar() {
   return (
@@ -19,12 +19,14 @@ export default function StickyActionBar() {
       </a>
       <a
         className={`${itemClasses} border-x border-white/25`}
-        href={SMS_HREF}
+        href={WHATSAPP_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
         data-track-location="sticky_bar"
-        aria-label="Text 781-777-8033"
+        aria-label="Chat on WhatsApp with 781-777-8033"
       >
-        <MessageSquare size={20} aria-hidden="true" />
-        Text
+        <MessageCircle size={20} aria-hidden="true" />
+        WhatsApp
       </a>
       <Link className={itemClasses} to="/contact/" aria-label="Book a ride">
         <CalendarCheck size={20} aria-hidden="true" />
