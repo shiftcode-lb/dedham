@@ -78,28 +78,6 @@ export default function Services() {
       <SchemaMarkup schema={servicesSchema} />
 
       <section className="bg-[#091417]">
-        {/* Visible page heading and a jump list of every service on the page. */}
-        <div className={`${SITE_CONTAINER} py-14 max-[600px]:py-10 text-white`}>
-          <h1 className="font-bold text-[44px] max-[600px]:text-[32px] leading-[1.1] tracking-[-0.03em] mb-4">
-            Taxi &amp; Car Services in Dedham, MA
-          </h1>
-          <p className="max-w-[720px] text-[17px] max-[600px]:text-[15px] leading-[1.6] text-slate-200 mb-6">
-            Professional transportation for Logan Airport transfers, corporate travel, and special
-            occasions throughout Dedham and Greater Boston.
-          </p>
-          <nav aria-label="Services on this page">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium text-[#b9e2e0]">
-              {[...servicePanels, ...cards].map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`} className={PANEL_LINK}>
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
         {servicePanels.map((panel, index) => {
           const alignRight = index === 1;
           return (
@@ -124,6 +102,13 @@ export default function Services() {
                     alignRight ? 'ml-auto text-right max-[600px]:ml-0' : ''
                   }`}
                 >
+                  {/* The page's one H1, as a small eyebrow line in the first
+                      panel (the page starts directly with the panels). */}
+                  {index === 0 && (
+                    <h1 className="mb-4 text-[13px] max-[600px]:text-[12px] font-semibold uppercase tracking-[0.12em] text-[#b9e2e0] [text-shadow:0_2px_6px_rgba(0,0,0,0.85)]">
+                      Taxi &amp; Car Services in Dedham, MA
+                    </h1>
+                  )}
                   <span className="block mb-3 text-[38px] max-[1080px]:text-[34px] max-[600px]:text-[30px] leading-none font-bold text-[#8fc7c5] [text-shadow:0_2px_6px_rgba(0,0,0,0.65)]">
                     0{index + 1}
                   </span>
