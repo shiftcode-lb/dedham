@@ -1,5 +1,5 @@
 import logo from '../assets/images/dedham-official-logo.webp';
-import { serviceAreas } from './serviceAreas';
+import { areaPlace, findServiceArea, serviceAreas } from './serviceAreas';
 import { faqs } from './faq';
 import { ADDRESS, BUSINESS, INSTAGRAM_URL, REVIEW_STATS, SHOW_ADDRESS } from './business';
 
@@ -41,6 +41,8 @@ function pageUrl(path) {
   return absoluteUrl(path.endsWith('/') ? path : `${path}/`);
 }
 
+const AREA_SERVED = serviceAreas.map(areaPlace);
+
 const businessRef = { '@id': BUSINESS_ID };
 const websiteRef = { '@id': WEBSITE_ID };
 
@@ -77,8 +79,8 @@ const businessNode = {
     },
   }),
 
-  // TODO(client): replace with the confirmed service-area list (GEO-04).
-  areaServed: serviceAreas,
+  // From the single service-area list (src/data/serviceAreas.js).
+  areaServed: AREA_SERVED,
 
   priceRange: '$$',
 
@@ -156,7 +158,7 @@ export const homeSchema = graph(
     serviceType: 'Airport transfers',
     url: `${SITE_URL}/`,
     provider: businessRef,
-    areaServed: serviceAreas,
+    areaServed: AREA_SERVED,
   },
   faqPage(faqs),
 );
@@ -173,7 +175,7 @@ const service = (name, description) => ({
   name,
   description,
   provider: businessRef,
-  areaServed: serviceAreas,
+  areaServed: AREA_SERVED,
   url: pageUrl('/services'),
 });
 
@@ -229,7 +231,7 @@ export function buildLandingSchema(page) {
       provider: businessRef,
       areaServed:
         page.type === 'town'
-          ? { '@type': 'City', name: `${page.breadcrumbName}, MA` }
+          ? areaPlace(findServiceArea(page.breadcrumbName))
           : page.breadcrumbName,
     },
     {

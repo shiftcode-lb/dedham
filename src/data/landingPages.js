@@ -127,8 +127,11 @@ export const hubPages = [
   {
     path: '/service-areas',
     title: 'Service Areas | Taxi & Car Service Near Dedham, MA',
-    description:
-      'Dedham Airport Taxi & Livery serves Dedham, Norwood, Westwood, Needham, Canton, Walpole, Sharon, Milton, Wellesley and more. Flat-rate airport rides 24/7.',
+    // Generated from the town pages so it can't name a town without a page.
+    description: `Dedham Airport Taxi & Livery serves ${townPages
+      .slice(0, 9)
+      .map((page) => page.breadcrumbName)
+      .join(', ')} and more. Flat-rate airport rides 24/7.`,
   },
   {
     path: '/routes',

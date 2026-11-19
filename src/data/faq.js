@@ -1,4 +1,7 @@
-import { serviceAreas } from './serviceAreas';
+import { pageAreas } from './serviceAreas';
+
+// The towns with their own page (nearest first), excluding Dedham itself.
+const NEARBY_TOWNS = pageAreas.filter((area) => area.name !== 'Dedham').map((area) => area.name);
 
 export const faqs = [
   {
@@ -13,7 +16,7 @@ export const faqs = [
   },
   {
     question: 'What areas do you serve besides Dedham, MA?',
-    answer: `We provide taxi and livery service throughout Greater Boston, including ${serviceAreas.slice(0, 12).join(', ')}, and more.`,
+    answer: `We provide taxi and livery service throughout Greater Boston, including ${NEARBY_TOWNS.join(', ')}, and more.`,
   },
   {
     question: 'Is Dedham Airport Taxi & Livery available 24/7?',

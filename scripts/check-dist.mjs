@@ -3,6 +3,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { locations, locationPath } from '../src/data/locations.js';
+import { pageAreas, serviceAreas } from '../src/data/serviceAreas.js';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const locs = [...readFileSync(join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -54,5 +56,47 @@ for (const loc of locs) {
   }
 }
 if (!existsSync(join(dist, '404.html'))) fail('missing 404.html');
+
+// ---- Service areas (src/data/serviceAreas.js) must agree everywhere ----
+const names = serviceAreas.map((area) => area.name);
+if (new Set(names).size !== names.length) fail('serviceAreas has duplicate names');
+for (const loc of locations) {
+  if (!names.includes(loc.name)) fail(`town page ${loc.name} is missing from serviceAreas`);
+}
+const ldNodes = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => {
+    const json = JSON.parse(m[1]);
+    return json['@graph'] || [json];
+  });
+const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8');
+const homeNodes = ldNodes(homeHtml);
+const served = (homeNodes.find((n) => n['@type'] === 'LocalBusiness')?.areaServed || []).map((p) => p.name);
+if (served.length !== serviceAreas.length) fail(`business areaServed has ${served.length} areas, serviceAreas has ${serviceAreas.length}`);
+for (const area of serviceAreas) {
+  if (!served.includes(area.schemaName)) fail(`business areaServed is missing ${area.schemaName}`);
+}
+// Homepage list: every area shown, every town page linked.
+const areaList = homeHtml.slice(homeHtml.indexOf('Our Service Areas'));
+for (const area of serviceAreas) {
+  if (!areaList.includes(`>${area.name}<`)) fail(`homepage service-area list is missing ${area.name}`);
+}
+for (const area of pageAreas) {
+  if (!areaList.includes(`href="${area.path}"`)) fail(`homepage service-area list does not link ${area.path}`);
+}
+// FAQ answer names every town page (other than Dedham).
+const faqText = JSON.stringify(homeNodes.find((n) => n['@type'] === 'FAQPage') || {});
+for (const area of pageAreas) {
+  if (area.name !== 'Dedham' && !faqText.includes(area.name)) fail(`homepage FAQ answer is missing ${area.name}`);
+}
+// Each town page's own structured data names its area the same way.
+for (const loc of locations) {
+  const area = serviceAreas.find((a) => a.name === loc.name);
+  const file = join(dist, `${locationPath(loc.slug)}/index.html`);
+  if (!area || !existsSync(file)) continue;
+  const node = ldNodes(readFileSync(file, 'utf8')).find((n) => n.provider);
+  if (node?.areaServed?.name !== area.schemaName) fail(`${loc.name} page areaServed is "${node?.areaServed?.name}"`);
+}
+console.log(`check-dist: ${serviceAreas.length} service areas consistent across schema, homepage, FAQ and ${locations.length} town pages`);
+
 console.log(`check-dist: ${locs.length} sitemap URLs checked, ${bad} problem(s)`);
 process.exit(bad ? 1 : 0);

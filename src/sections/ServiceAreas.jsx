@@ -1,12 +1,10 @@
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { serviceAreas } from '../data/serviceAreas';
-import { locations, locationPath } from '../data/locations';
 
-// Towns that have their own page are linked to it; the rest stay plain text
-// so no link ever points at a page that doesn't exist.
-const pageFor = Object.fromEntries(locations.map((loc) => [loc.name, `${locationPath(loc.slug)}/`]));
-
+// The single service-area list (towns with a page first). Towns that have
+// their own page are linked to it; the rest stay plain text so no link ever
+// points at a page that doesn't exist.
 const LINK_CLASSES =
   'underline decoration-white/25 underline-offset-4 hover:decoration-current hover:text-white';
 
@@ -18,19 +16,19 @@ export default function ServiceAreas() {
       </h2>
 
       <div className="grid grid-cols-4 gap-x-5 gap-y-[11px] max-[600px]:grid-cols-3 max-[600px]:gap-x-2 max-[380px]:grid-cols-3">
-        {serviceAreas.map((city) => (
+        {serviceAreas.map((area) => (
           <div
             className="flex items-center gap-[6px] text-[10px] text-[#c4cccc] min-w-0 max-[600px]:gap-1 max-[380px]:text-[8px] [&_svg]:text-[#70b5b3] [&_svg]:flex-none"
-            key={city}
+            key={area.name}
           >
             <MapPin size={16} />
 
-            {pageFor[city] ? (
-              <Link to={pageFor[city]} className={`min-w-0 break-words font-medium text-sm ${LINK_CLASSES}`}>
-                {city}
+            {area.path ? (
+              <Link to={area.path} className={`min-w-0 break-words font-medium text-sm ${LINK_CLASSES}`}>
+                {area.name}
               </Link>
             ) : (
-              <span className="min-w-0 break-words font-medium text-sm">{city}</span>
+              <span className="min-w-0 break-words font-medium text-sm">{area.name}</span>
             )}
           </div>
         ))}
