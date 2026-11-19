@@ -89,7 +89,7 @@ export default function LandingPage({ page }) {
           )}
 
           <h2 className="font-semibold text-[26px] text-turquoise mb-4">What you get</h2>
-          <ul className="grid gap-3 mb-12">
+          <ul className="grid gap-3 mb-4">
             {page.highlights.map((item) => (
               <li key={item} className="flex gap-3 text-[16px] text-charcoal leading-[1.5]">
                 <Check size={20} className="text-turquoise flex-none mt-0.5" />
@@ -97,6 +97,14 @@ export default function LandingPage({ page }) {
               </li>
             ))}
           </ul>
+          {/* The other service lines, as listed on /services/. */}
+          <p className="text-[15px] text-muted leading-[1.6] mb-12">
+            Also available: point-to-point rides, nights out, hourly limo service, corporate travel,
+            and special events.{' '}
+            <Link to="/services/" className="text-turquoise-dark underline hover:text-turquoise">
+              See all our car services
+            </Link>
+          </p>
 
           <h2 className="font-semibold text-[26px] text-turquoise mb-6">Frequently asked questions</h2>
           <div className="grid gap-6 mb-12">
@@ -157,6 +165,21 @@ export default function LandingPage({ page }) {
                   </Link>
                 </span>
               ))}
+            </p>
+          )}
+
+          {/* Route pages: where pickups start (the highlights already say
+              "Pickup from Dedham, Greater Boston, or Boston Logan"). */}
+          {page.type === 'route' && (
+            <p className="mt-4 text-[15px] text-muted">
+              Pickups from Dedham and nearby towns:{' '}
+              <Link to="/dedham-taxi/" className="text-turquoise-dark underline hover:text-turquoise">
+                Dedham taxi &amp; car service
+              </Link>
+              {' · '}
+              <Link to="/service-areas/" className="text-turquoise-dark underline hover:text-turquoise">
+                All service areas
+              </Link>
             </p>
           )}
         </div>

@@ -53,7 +53,24 @@ for (const loc of locs) {
     if (!business || business['@type'] !== 'LocalBusiness') fail(`${loc} JSON-LD has no LocalBusiness #business node`);
     if (types.includes('Organization')) fail(`${loc} JSON-LD has a separate Organization node`);
     for (const ref of refs) if (!defined.has(ref)) fail(`${loc} JSON-LD reference does not resolve: ${ref}`);
+
+    // Structured data must describe what is visible on the page: every FAQ
+    // question is shown in <main>, and every service URL anchor (#id) exists.
+    const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
+    const mainText = decode(main.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+    const graphNodes = nodes.flatMap((n) => n['@graph'] || [n]);
+    for (const faq of graphNodes.filter((n) => n['@type'] === 'FAQPage')) {
+      for (const q of faq.mainEntity) {
+        if (!mainText.includes(q.name)) fail(`${loc} FAQ schema question not visible on the page: ${q.name}`);
+      }
+    }
+    for (const node of graphNodes.filter((n) => typeof n.url === 'string' && n.url.includes('#') && n.provider)) {
+      const anchor = node.url.split('#')[1];
+      if (!html.includes(`id="${anchor}"`)) fail(`${loc} service "${node.name}" points to missing #${anchor}`);
+      if (!mainText.includes(node.name)) fail(`${loc} service "${node.name}" is not a visible heading`);
+    }
   }
+  if (/<h1[^>]*class="[^"]*sr-only/.test(html)) fail(`${loc} has a visually hidden H1`);
 }
 if (!existsSync(join(dist, '404.html'))) fail('missing 404.html');
 

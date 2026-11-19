@@ -1,6 +1,8 @@
 import logo from '../assets/images/dedham-official-logo.webp';
 import { areaPlace, findServiceArea, serviceAreas } from './serviceAreas';
-import { faqs } from './faq';
+import { faqs, serviceFaqs } from './faq';
+import { servicePanels, services } from './services';
+import { hubPages } from './landingPages';
 import { ADDRESS, BUSINESS, INSTAGRAM_URL, REVIEW_STATS, SHOW_ADDRESS } from './business';
 
 // Structured data (JSON-LD) for every page.
@@ -168,31 +170,29 @@ export const aboutSchema = graph(
   webPage('AboutPage', '/about', 'About Dedham Airport Taxi & Livery', { mainEntity: businessRef }),
 );
 
-// Services — one Service entity per offering listed on the page.
-const service = (name, description) => ({
+// Services — one Service per section visible on /services/ (the three
+// panels, the three service cards and long-distance rides), with the same
+// name and description text as the page, plus the page's FAQ.
+const service = ({ id, title, description }) => ({
   '@type': 'Service',
-  serviceType: name,
-  name,
+  serviceType: title,
+  name: title,
   description,
   provider: businessRef,
   areaServed: AREA_SERVED,
-  url: pageUrl('/services'),
+  url: `${pageUrl('/services')}#${id}`,
 });
 
 export const servicesSchema = graph(
-  webPage('WebPage', '/services', 'Our Services | Dedham Airport Taxi & Livery'),
-  service(
-    'Airport Transfers',
-    'Seamless, punctual transportation to and from all major regional airports, including Logan Airport and TF Green, with flight tracking.',
-  ),
-  service(
-    'Corporate Travel',
-    'Dedicated executive accounts offering streamlined booking, discreet service, and a mobile-office environment for busy professionals.',
-  ),
-  service(
-    'Special Events',
-    'Premium fleet transportation for weddings, galas, proms, and nights out in Boston.',
-  ),
+  webPage('WebPage', '/services', 'Car Services in Dedham, MA | Dedham Airport Taxi & Livery'),
+  ...servicePanels.map((panel) => service({ id: panel.id, title: panel.title, description: panel.text })),
+  ...services.map(service),
+  service({
+    id: 'long-distance',
+    title: 'Long-Distance Rides',
+    description: hubPages.find((hub) => hub.path === '/routes').description,
+  }),
+  faqPage(serviceFaqs),
 );
 
 // Contact — the page's main entity is the business (its contactPoint lives
