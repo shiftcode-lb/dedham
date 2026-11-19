@@ -1,22 +1,29 @@
 import logo from '../assets/images/dedham-official-logo.webp';
 import { serviceAreas } from './serviceAreas';
 import { faqs } from './faq';
-import { ADDRESS, BUSINESS, REVIEW_STATS, SHOW_ADDRESS } from './business';
+import { ADDRESS, BUSINESS, INSTAGRAM_URL, REVIEW_STATS, SHOW_ADDRESS } from './business';
 
-// Google Business Profile listing + active social profiles, so search
-// engines can confirm this site, the GBP listing, and the social accounts
-// all describe the same business (an "entity" signal that helps local
-// ranking).
-const SAME_AS = [
-  'https://www.google.com/maps/search/?api=1&query=Dedham+Airport+Taxi+%26+Livery+Dedham+MA',
-  'https://www.instagram.com/dedhamairport',
-];
-
-// TODO(client): add the Google Business Profile, Facebook and Yelp URLs here
-// once the profiles exist/are claimed (SAME_AS above only lists the Maps
-// search link and Instagram).
+// Structured data (JSON-LD) for every page.
+//
+// One business entity, described the same way everywhere:
+// - The company is a LocalBusiness (#business). schema.org's TaxiService is
+//   a *Service* type, so it cannot carry address, phone, hours or price range.
+// - What the company offers is described as Service/TaxiService nodes whose
+//   `provider` points at #business.
+// - Every page's graph includes the business and website nodes, so each
+//   `{ '@id': … }` reference resolves on the page where it appears.
 
 const SITE_URL = 'https://dedhamairporttaxi.com';
+const BUSINESS_ID = `${SITE_URL}/#business`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const TELEPHONE = '+1-781-777-8033';
+
+// Profiles that are the same business. Only real profile URLs belong here
+// (a Google Maps *search* link is not a profile, so it was removed).
+// TODO(client): add the Google Business Profile listing URL
+// (https://maps.google.com/?cid=…), Bing Places, Yelp, Facebook and BBB
+// once confirmed.
+const SAME_AS = [INSTAGRAM_URL];
 
 // Resolves a path against the live site domain so schema URLs are always
 // absolute, even though Vite serves the logo from a hashed build path.
@@ -34,11 +41,14 @@ function pageUrl(path) {
   return absoluteUrl(path.endsWith('/') ? path : `${path}/`);
 }
 
-const businessCore = {
-  '@type': 'TaxiService',
-  '@id': `${SITE_URL}/#taxi-service`,
+const businessRef = { '@id': BUSINESS_ID };
+const websiteRef = { '@id': WEBSITE_ID };
 
-  name: 'Dedham Airport Taxi & Livery',
+const businessNode = {
+  '@type': 'LocalBusiness',
+  '@id': BUSINESS_ID,
+
+  name: BUSINESS.name,
   alternateName: 'Dedham Airport Taxi',
 
   url: `${SITE_URL}/`,
@@ -47,7 +57,7 @@ const businessCore = {
   hasMap:
     'https://www.google.com/maps/search/?api=1&query=3+Allied+Dr+Ste+303+Dedham+MA+02026',
 
-  telephone: '+1-781-777-8033',
+  telephone: TELEPHONE,
   email: BUSINESS.email,
 
   description:
@@ -67,23 +77,24 @@ const businessCore = {
     },
   }),
 
+  // TODO(client): replace with the confirmed service-area list (GEO-04).
   areaServed: serviceAreas,
 
   priceRange: '$$',
 
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ],
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '00:00',
     closes: '23:59',
+  },
+
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: TELEPHONE,
+    email: BUSINESS.email,
+    contactType: 'customer service',
+    areaServed: 'US',
   },
 
   ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
@@ -99,166 +110,136 @@ const businessCore = {
   }),
 };
 
-// Home — primary business identity, plus the on-page FAQ so the same
-// questions/answers are machine-readable for search engines
-export const homeSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    businessCore,
-    {
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    },
-  ],
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  url: `${SITE_URL}/`,
+  name: BUSINESS.name,
+  inLanguage: 'en-US',
+  publisher: businessRef,
 };
 
-// About — organization background schema
-export const aboutSchema = {
+// The page itself, tied to the site and the business.
+function webPage(type, path, name, extra = {}) {
+  const url = pageUrl(path);
+  return {
+    '@type': type,
+    '@id': `${url}#webpage`,
+    url,
+    name,
+    isPartOf: websiteRef,
+    about: businessRef,
+    ...extra,
+  };
+}
+
+const graph = (...nodes) => ({
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: 'About Dedham Airport Taxi & Livery',
-  url: pageUrl('/about'),
-  mainEntity: {
-    '@type': 'Organization',
-    name: 'Dedham Airport Taxi & Livery',
+  '@graph': [businessNode, websiteNode, ...nodes],
+});
+
+const faqPage = (items) => ({
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+});
+
+// Home — business identity, the main airport service, and the on-page FAQ.
+export const homeSchema = graph(
+  webPage('WebPage', '/', 'Dedham Airport Taxi & Car Service | Logan Airport Transportation'),
+  {
+    '@type': 'TaxiService',
+    name: 'Airport taxi and car service',
+    serviceType: 'Airport transfers',
+    url: `${SITE_URL}/`,
+    provider: businessRef,
+    areaServed: serviceAreas,
+  },
+  faqPage(faqs),
+);
+
+// About — the page is about the one business entity.
+export const aboutSchema = graph(
+  webPage('AboutPage', '/about', 'About Dedham Airport Taxi & Livery', { mainEntity: businessRef }),
+);
+
+// Services — one Service entity per offering listed on the page.
+const service = (name, description) => ({
+  '@type': 'Service',
+  serviceType: name,
+  name,
+  description,
+  provider: businessRef,
+  areaServed: serviceAreas,
+  url: pageUrl('/services'),
+});
+
+export const servicesSchema = graph(
+  webPage('WebPage', '/services', 'Our Services | Dedham Airport Taxi & Livery'),
+  service(
+    'Airport Transfers',
+    'Seamless, punctual transportation to and from all major regional airports, including Logan Airport and TF Green, with flight tracking.',
+  ),
+  service(
+    'Corporate Travel',
+    'Dedicated executive accounts offering streamlined booking, discreet service, and a mobile-office environment for busy professionals.',
+  ),
+  service(
+    'Special Events',
+    'Premium fleet transportation for weddings, galas, proms, and nights out in Boston.',
+  ),
+);
+
+// Contact — the page's main entity is the business (its contactPoint lives
+// on the business node).
+export const contactSchema = graph(
+  webPage('ContactPage', '/contact', 'Contact Dedham Airport Taxi & Livery', { mainEntity: businessRef }),
+);
+
+// Safety — generic WebPage (no FAQ/product data on this page).
+export const safetySchema = graph(
+  webPage('WebPage', '/safety', 'Safety First | Dedham Airport Taxi & Livery', {
     description:
-      'For over 15 years, Dedham Airport Taxi & Livery has provided executive transport and reliable airport transfers with 24/7 concierge dispatch.',
-    telephone: '+1-781-777-8033',
-    url: `${SITE_URL}/`,
-    image: absoluteUrl(logo),
-  },
-};
+      'Vehicle maintenance standards, driver vetting, and safety policies at Dedham Airport Taxi & Livery.',
+  }),
+);
 
-// Services — one Service entity per offering actually listed on the page
-export const servicesSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Service',
-      serviceType: 'Airport Transfers',
-      name: 'Airport Transfers',
-      description:
-        'Seamless, punctual transportation to and from all major regional airports, including Logan Airport and TF Green, with flight tracking.',
-      provider: {
-        '@id': `${SITE_URL}/#taxi-service`
-      },
-      areaServed: serviceAreas,
-      url: pageUrl('/services'),
-    },
-    {
-      '@type': 'Service',
-      serviceType: 'Corporate Travel',
-      name: 'Corporate Travel',
-      description:
-        'Dedicated executive accounts offering streamlined booking, discreet service, and a mobile-office environment for busy professionals.',
-      provider: {
-        '@id': `${SITE_URL}/#taxi-service`
-      },
-      areaServed: serviceAreas,
-      url: pageUrl('/services'),
-    },
-    {
-      '@type': 'Service',
-      serviceType: 'Special Events',
-      name: 'Special Events',
-      description:
-        'Premium fleet transportation for weddings, galas, proms, and nights out in Boston.',
-      provider: {
-        '@id': `${SITE_URL}/#taxi-service`
-      },
-      areaServed: serviceAreas,
-      url: pageUrl('/services'),
-    },
-  ],
-};
+// Terms — generic WebPage.
+export const termsSchema = graph(
+  webPage('WebPage', '/terms', 'Terms and Policies | Dedham Airport Taxi & Livery', {
+    description:
+      'Booking, cancellation, payment, and privacy policies for Dedham Airport Taxi & Livery.',
+  }),
+);
 
-// Contact — how to reach the business
-export const contactSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: 'Contact Dedham Airport Taxi & Livery',
-  url: pageUrl('/contact'),
-  mainEntity: {
-    '@type': 'Organization',
-    name: 'Dedham Airport Taxi & Livery',
-    url: `${SITE_URL}/`,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+1-781-777-8033',
-      email: BUSINESS.email,
-      contactType: 'customer service',
-      areaServed: 'US',
-    },
-  },
-};
-
-// Safety — generic WebPage schema (no FAQ/product data exists on this
-// page to justify a more specific type)
-export const safetySchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Safety First | Dedham Airport Taxi & Livery',
-  url: pageUrl('/safety'),
-  description:
-    'Vehicle maintenance standards, driver vetting, and safety policies at Dedham Airport Taxi & Livery.',
-};
-
-// Terms — generic WebPage schema
-export const termsSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Terms and Policies | Dedham Airport Taxi & Livery',
-  url: pageUrl('/terms'),
-  description:
-    'Booking, cancellation, payment, and privacy policies for Dedham Airport Taxi & Livery.',
-};
-
-// Town and route landing pages — Service + BreadcrumbList + page FAQ, all
-// tied back to the single TaxiService entity defined on the homepage.
+// Town and route landing pages — the service, breadcrumb and page FAQ, all
+// tied to the single business entity.
 export function buildLandingSchema(page) {
   const url = pageUrl(page.path);
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        name: page.service,
-        serviceType: 'Taxi and car service',
-        url,
-        provider: { '@id': `${SITE_URL}/#taxi-service` },
-        areaServed:
-          page.type === 'town'
-            ? { '@type': 'City', name: `${page.breadcrumbName}, MA` }
-            : page.breadcrumbName,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: page.parent.name,
-            item: pageUrl(page.parent.path),
-          },
-          { '@type': 'ListItem', position: 3, name: page.breadcrumbName, item: url },
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: page.faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: { '@type': 'Answer', text: item.answer },
-        })),
-      },
-    ],
-  };
+  return graph(
+    webPage('WebPage', page.path, page.title),
+    {
+      '@type': page.type === 'town' ? 'TaxiService' : 'Service',
+      name: page.service,
+      serviceType: 'Taxi and car service',
+      url,
+      provider: businessRef,
+      areaServed:
+        page.type === 'town'
+          ? { '@type': 'City', name: `${page.breadcrumbName}, MA` }
+          : page.breadcrumbName,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: page.parent.name, item: pageUrl(page.parent.path) },
+        { '@type': 'ListItem', position: 3, name: page.breadcrumbName, item: url },
+      ],
+    },
+    faqPage(page.faqs),
+  );
 }

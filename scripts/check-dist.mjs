@@ -27,8 +27,30 @@ for (const loc of locs) {
     if (!new URL(url).pathname.endsWith('/')) fail(`${loc} JSON-LD URL without trailing slash: ${url}`);
   }
   if (!html.includes(`href="${loc}"`) || !/rel="canonical"/.test(html)) fail(`${loc} canonical mismatch`);
+  const nodes = [];
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
-    try { JSON.parse(json); } catch { fail(`${loc} has invalid JSON-LD`); }
+    try { nodes.push(JSON.parse(json)); } catch { fail(`${loc} has invalid JSON-LD`); }
+  }
+  // One business entity per page, and every { "@id": … } reference must
+  // resolve to a node defined on the same page (see src/data/schema.js).
+  if (nodes.length > 0) {
+    const defined = new Map();
+    const refs = [];
+    const types = [];
+    const walk = (value) => {
+      if (Array.isArray(value)) return value.forEach(walk);
+      if (!value || typeof value !== 'object') return;
+      const keys = Object.keys(value);
+      if (keys.length === 1 && keys[0] === '@id') refs.push(value['@id']);
+      else if (value['@id']) defined.set(value['@id'], value);
+      if (value['@type']) types.push(value['@type']);
+      Object.values(value).forEach(walk);
+    };
+    walk(nodes);
+    const business = defined.get('https://dedhamairporttaxi.com/#business');
+    if (!business || business['@type'] !== 'LocalBusiness') fail(`${loc} JSON-LD has no LocalBusiness #business node`);
+    if (types.includes('Organization')) fail(`${loc} JSON-LD has a separate Organization node`);
+    for (const ref of refs) if (!defined.has(ref)) fail(`${loc} JSON-LD reference does not resolve: ${ref}`);
   }
 }
 if (!existsSync(join(dist, '404.html'))) fail('missing 404.html');
