@@ -75,8 +75,21 @@ export default function Contact() {
   // Allows links like /contact/?coupon=SAVE25 (e.g. from Instagram) to
   // prefill the coupon field.
   useEffect(() => {
-    const code = new URLSearchParams(window.location.search).get('coupon');
-    if (code) setForm((f) => ({ ...f, couponCode: code.trim().toUpperCase().slice(0, 30) }));
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('coupon');
+    // Quick-quote form on the home page and the price estimator send
+    // pickup / dropoff / when (datetime-local) / car (sedan|suv).
+    const when = params.get('when') || '';
+    const [date, time] = when.split('T');
+    setForm((f) => ({
+      ...f,
+      ...(code && { couponCode: code.trim().toUpperCase().slice(0, 30) }),
+      ...(params.get('pickup') && { pickupLocation: params.get('pickup').slice(0, 200) }),
+      ...(params.get('dropoff') && { dropoffLocation: params.get('dropoff').slice(0, 200) }),
+      ...(/^\d{4}-\d{2}-\d{2}$/.test(date || '') && { pickupDate: date }),
+      ...(/^\d{2}:\d{2}/.test(time || '') && { pickupHour: time.slice(0, 5) }),
+      ...(params.get('car') === 'suv' && { carType: 'Luxury SUV (3-6 passengers)' }),
+    }));
   }, []);
 
   const update = (e) => {

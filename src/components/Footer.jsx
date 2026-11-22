@@ -70,6 +70,30 @@ export default function Footer() {
               Airport Routes
             </NavLink>
 
+            <NavLink className={linkClasses} to="/pricing/">
+              Pricing
+            </NavLink>
+
+            <NavLink className={linkClasses} to="/fleet/">
+              Fleet
+            </NavLink>
+
+            <NavLink className={linkClasses} to="/logan-airport-car-service/">
+              Logan Airport Car Service
+            </NavLink>
+
+            <NavLink className={linkClasses} to="/services-and-airports/">
+              Airports &amp; Services
+            </NavLink>
+
+            <NavLink className={linkClasses} to="/faq/">
+              FAQ
+            </NavLink>
+
+            <NavLink className={linkClasses} to="/blog/">
+              Blog
+            </NavLink>
+
             <NavLink className={linkClasses} to="/contact/">
               Contact
             </NavLink>

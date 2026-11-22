@@ -247,3 +247,23 @@ These came out of the same audit but require account access or business decision
 T01 prerender + hydrate · T02 real 404 · T03 301s + trailing slash · T04 generated sitemap + dist check · T05 header call link + sticky bar · T06 booking form rebuild · T07 Places autocomplete (key-gated) · T08 GA4 call/text/booking events · T09 privacy page · T10 marquee once · T11 alt + a11y · T12 schema · T13 rates placeholders · T14 business constants · T15 verification.
 
 **Summary:** every page now ships its real content, head tags and schema in static HTML, unknown URLs return 404, old URLs 301, and the site has a click-to-call header/mobile bar, a fuller booking form with confirmation, privacy policy and call/text/booking events in GA4.
+
+---
+
+## Round 2 — ShiftCode SEO & Growth Audit (22 Nov 2026)
+
+Code-side items from `Dedham_Airport_Taxi_SEO_Audit.pdf` (sections 4.1–4.3). Done: 52 prerendered routes (was 35), `npm run check` clean.
+
+- [x] Promo banner shown once, "150+" replaced by a Google rating line (`ReviewBadge`, numbers in `business.js` `GOOGLE_REVIEWS`: 5.0 / 121 as of 22 Nov 2026 — update as it grows). Plain text, no review markup.
+- [x] Home-page quick quote (pickup, drop-off, date/time, vehicle) -> GET to `/contact/`, which now prefills the full form from the query string.
+- [x] Sticky mobile bar: Call · Text · WhatsApp · Book. `click_to_whatsapp` GA4 event added (mark as key event).
+- [x] Popular fares table + instant price estimator on `/pricing/` and home; both read `src/data/rates.js` and stay hidden until prices exist. Late-night fee supported (`LATE_NIGHT_FEE`, null).
+- [x] Trust block on home (flight tracking, flat rate, 24/7, child seats) — only claims the site already made.
+- [x] New pages: `/logan-airport-car-service/`, `/tf-green-airport-car-service/`, `/worcester-airport-car-service/`, `/manchester-airport-car-service/`, `/corporate-car-service/`, `/wedding-car-service/`, `/hourly-chauffeur/` (hub `/services-and-airports/`), `/fleet/`, `/pricing/`, `/faq/`, `/blog/` + 2 posts, routes `/boston-to-new-york/`, `/td-garden-car-service/`, `/fenway-park-car-service/`. In the sitemap and footer.
+- [x] Internal links: town pages -> Logan page + pricing; service pages -> towns; home-page towns link to their pages; Cape Cod removed from the towns list (it is a route page).
+- [x] Schema: `hasOfferCatalog`, BreadcrumbList on all new pages, FAQPage on `/faq/`, BlogPosting on posts, Service `areaServed` for service pages.
+- Already done in round 1 (audit lists them again): pre-rendering, sticky call bar, GA4 events, 24/7 hours + priceRange schema, hero alt, sitemap, NAP constants.
+
+**New open questions (TODO client):** real flat rates per town/route + late-night fee (`rates.js`); licence / USDOT / insurance / background-check / free-wait-time facts for the trust block; vehicle makes, models and capacities for `/fleet/`; real photos; review the blog posts and add local detail; GBP "read reviews" link for `GOOGLE_REVIEWS.url`; town pages are still short (landmarks + facts) — they need real local content (300–600 words) from someone who knows each town; distances for the new airport/NYC/venue pages are approximate and should be checked.
+
+**Not code — owner/ShiftCode tasks from the audit:** merge/remove the duplicate Google profile, fix Yelp name and hours, GBP categories/services/hours/service areas/UTM links, review-request SMS and replies, Apple/Bing/Facebook/Tripadvisor/BBB listings, rename the Instagram account if it is the client's, Search Console + Bing sitemap submission, Google Ads call campaign, monthly reports. Third-party booking engine (LimoAnywhere/Moovs) is a business decision; the estimator covers the in-house option once rates exist.

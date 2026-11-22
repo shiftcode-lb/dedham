@@ -86,6 +86,18 @@ const businessNode = {
 
   priceRange: '$$',
 
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Car service',
+    itemListElement: [
+      'Airport transfers to and from Boston Logan (BOS)',
+      'TF Green, Worcester and Manchester airport transfers',
+      'Corporate car service',
+      'Wedding and event transportation',
+      'Hourly chauffeur service',
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  },
+
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -232,7 +244,9 @@ export function buildLandingSchema(page) {
       areaServed:
         page.type === 'town'
           ? areaPlace(findServiceArea(page.breadcrumbName))
-          : page.breadcrumbName,
+          : page.type === 'service'
+            ? AREA_SERVED
+            : page.breadcrumbName,
     },
     {
       '@type': 'BreadcrumbList',
@@ -245,3 +259,31 @@ export function buildLandingSchema(page) {
     faqPage(page.faqs),
   );
 }
+
+// BreadcrumbList for static pages: Home > ...crumbs. `crumbs` is [[name, path], ...].
+const breadcrumbNode = (crumbs) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ...crumbs].map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: path === '/' ? `${SITE_URL}/` : pageUrl(path),
+  })),
+});
+
+export const breadcrumbSchema = (crumbs) => graph(breadcrumbNode(crumbs));
+
+// FAQPage + breadcrumb for the standalone /faq/ page.
+export const faqSchema = (items, path, name) =>
+  graph(webPage('WebPage', path, name), breadcrumbNode([[name, path]]), faqPage(items));
+
+export const blogPostSchema = (post) =>
+  graph({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    mainEntityOfPage: pageUrl(`/blog/${post.slug}`),
+    author: businessRef,
+    publisher: businessRef,
+  });

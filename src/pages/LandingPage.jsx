@@ -44,6 +44,20 @@ export default function LandingPage({ page }) {
           </h1>
           <p className="text-[17px] text-charcoal leading-[1.6] mb-8">{page.intro}</p>
 
+          {page.type === 'town' && (
+            <p className="text-[16px] text-charcoal leading-[1.6] mb-8">
+              Heading to the airport? See our{' '}
+              <Link to="/logan-airport-car-service/" className="text-turquoise-dark underline">
+                Logan Airport car service
+              </Link>{' '}
+              or check{' '}
+              <Link to="/pricing/" className="text-turquoise-dark underline">
+                how our flat rates work
+              </Link>
+              .
+            </p>
+          )}
+
           <div className="flex flex-wrap gap-4 mb-12">
             <Link to="/contact/" className={BTN_TEAL}>
               Request a Ride
@@ -136,8 +150,23 @@ export default function LandingPage({ page }) {
             </div>
           </div>
 
+          {page.related && (
+            <>
+              <h2 className="font-semibold text-[22px] text-turquoise mb-4">Towns we pick up from</h2>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] mb-10">
+                {page.related.map((item) => (
+                  <li key={item.path}>
+                    <Link to={`${item.path}/`} className="text-turquoise-dark underline hover:text-turquoise">
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           <h2 className="font-semibold text-[22px] text-turquoise mb-4">
-            {page.type === 'town' ? 'Other areas we serve' : 'More routes'}
+            {page.type === 'town' ? 'Other areas we serve' : page.type === 'service' ? 'More airports & services' : 'More routes'}
           </h2>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
             {siblings.map((item) => (

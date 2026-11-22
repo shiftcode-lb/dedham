@@ -10,4 +10,10 @@ export const staticPages = [
   { path: '/safety', priority: '0.5', changefreq: 'yearly' },
   { path: '/terms', priority: '0.3', changefreq: 'yearly' },
   { path: '/privacy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/fleet', priority: '0.7', changefreq: 'monthly' },
+  { path: '/pricing', priority: '0.8', changefreq: 'monthly' },
+  { path: '/faq', priority: '0.7', changefreq: 'monthly' },
+  { path: '/blog', priority: '0.6', changefreq: 'weekly' },
+  { path: '/blog/logan-airport-pickup-guide', priority: '0.5', changefreq: 'yearly' },
+  { path: '/blog/best-time-to-leave-dedham-for-logan', priority: '0.5', changefreq: 'yearly' },
 ];

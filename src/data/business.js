@@ -42,3 +42,12 @@ export const INSTAGRAM_HANDLE = '@dedhamairport';
 // { ratingValue: 5.0, reviewCount: 25 }. While null, no AggregateRating
 // markup is emitted (never publish invented review numbers).
 export const REVIEW_STATS = null;
+
+// Public Google Business Profile numbers, as seen in the 22 Nov 2026 audit.
+// Shown as plain text (no review markup). Update when the count grows.
+// TODO(client): replace GOOGLE_REVIEWS.url with the GBP "read reviews" link.
+export const GOOGLE_REVIEWS = {
+  rating: '5.0',
+  count: 121,
+  url: 'https://www.google.com/maps/search/?api=1&query=Dedham+Airport+Taxi+%26+Livery+Dedham+MA',
+};

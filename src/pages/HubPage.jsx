@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageMeta from '../components/PageMeta';
-import { hubPages, routePages, townPages } from '../data/landingPages';
+import { hubPages, routePages, servicePages, townPages } from '../data/landingPages';
 import { SITE_CONTAINER } from '../styles/container';
 import { BASED_AT, BUSINESS, TEL_HREF } from '../data/business';
 
@@ -12,6 +12,12 @@ const HUBS = {
     intro:
       `Dedham Airport Taxi & Livery is based ${BASED_AT}, and provides 24/7 airport transfers and local car service to the towns below.`,
     items: townPages,
+  },
+  '/services-and-airports': {
+    h1: 'Airport Car Service & Services',
+    intro:
+      'Car service from Dedham to Logan, TF Green, Worcester and Manchester airports, plus corporate, wedding and hourly chauffeur service.',
+    items: servicePages,
   },
   '/routes': {
     h1: 'Airport Routes & Long-Distance Transfers',

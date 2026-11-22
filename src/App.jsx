@@ -7,6 +7,7 @@ import StickyActionBar from './components/StickyActionBar';
 import { trackAdsConversion, trackEvent } from './lib/analytics';
 import Home from './pages/Home';
 import { landingPages } from './data/landingPages';
+import { blogPosts } from './data/blog';
 
 // Every other route is lazy so the homepage's initial JS download doesn't
 // include, e.g., the Contact page's EmailJS client — that bundle is only
@@ -19,6 +20,10 @@ const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const HubPage = lazy(() => import('./pages/HubPage'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const Fleet = lazy(() => import('./pages/Fleet'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
+const Blog = lazy(() => import('./pages/Blog'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollToTop() {
@@ -121,6 +126,14 @@ export default function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/service-areas" element={<HubPage path="/service-areas" />} />
             <Route path="/routes" element={<HubPage path="/routes" />} />
+            <Route path="/services-and-airports" element={<HubPage path="/services-and-airports" />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/fleet" element={<Fleet />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/blog" element={<Blog />} />
+            {blogPosts.map((post) => (
+              <Route key={post.slug} path={`/blog/${post.slug}`} element={<Blog post={post} />} />
+            ))}
             {landingPages.map((page) => (
               <Route key={page.path} path={page.path} element={<LandingPage page={page} />} />
             ))}

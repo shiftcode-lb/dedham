@@ -1,6 +1,7 @@
 import { locations, locationPath } from './locations.js';
 import { routes, routePath } from './routes.js';
 import { BASED_AT } from './business.js';
+import { contentPages } from './contentPages.js';
 
 // One flat list of every town + route landing page, so the router, the
 // sitemap/prerender build script, and the hub pages all read from the same
@@ -122,7 +123,8 @@ function routePage(route) {
 
 export const townPages = locations.map(townPage);
 export const routePages = routes.map(routePage);
-export const landingPages = [...townPages, ...routePages];
+export const servicePages = contentPages;
+export const landingPages = [...townPages, ...routePages, ...servicePages];
 
 export const hubPages = [
   {
@@ -133,6 +135,12 @@ export const hubPages = [
       .slice(0, 9)
       .map((page) => page.breadcrumbName)
       .join(', ')} and more. Flat-rate airport rides 24/7.`,
+  },
+  {
+    path: '/services-and-airports',
+    title: 'Airport & Service Pages | Logan, TF Green, Corporate, Weddings',
+    description:
+      'Airport car service from Dedham to Logan, TF Green, Worcester and Manchester, plus corporate, wedding and hourly chauffeur service.',
   },
   {
     path: '/routes',

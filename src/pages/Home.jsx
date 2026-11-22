@@ -3,6 +3,10 @@ import HomeServices from '../sections/HomeServices';
 import LocationCoverage from '../sections/LocationCoverage';
 import Testimonials from '../sections/Testimonials';
 import FAQ from '../sections/FAQ';
+import QuickQuote from '../components/QuickQuote';
+import TrustBlock from '../components/TrustBlock';
+import FareTable from '../components/FareTable';
+import ReviewBadge from '../components/ReviewBadge';
 
 import chauffeurImg from '../assets/images/real-mercedes-chauffeur-small.webp';
 
@@ -21,6 +25,7 @@ export default function Home() {
       />
       <SchemaMarkup schema={homeSchema} />
       <Hero />
+      <QuickQuote />
 
       <section className="py-20 bg-off-white">
         <div
@@ -41,14 +46,9 @@ export default function Home() {
               corporate travel, and special events.
             </p>
 
-            <div className="flex items-center border-l-4 border-brown pl-5">
-              <strong className="font-bold text-[32px] text-turquoise leading-[1.25] tracking-[-0.32px] whitespace-nowrap">150+</strong>
-
-              <span className="pl-4 font-medium text-[14px] text-muted leading-[1.5]">
-                Reliable service
-                <br />
-                Safe and efficient
-              </span>
+            <div className="border-l-4 border-brown pl-5 text-[16px] text-turquoise">
+              <ReviewBadge className="text-turquoise" />
+              <p className="text-[14px] font-medium text-muted mt-1">Open 24/7 · Flat rates confirmed at booking</p>
             </div>
           </div>
 
@@ -63,6 +63,10 @@ export default function Home() {
       </section>
 
       <HomeServices />
+
+      <TrustBlock />
+
+      <FareTable />
 
       <Testimonials home />
 

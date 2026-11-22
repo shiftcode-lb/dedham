@@ -124,6 +124,42 @@ export const routes = [
       'A private ride is often more comfortable than a connecting bus or train for longer trips with luggage.',
   },
   {
+    slug: 'boston-to-new-york',
+    name: 'New York City',
+    title: 'Boston to New York City Car Service',
+    miles: '215',
+    minutes: '4 hr – 5 hr 30 min',
+    kind: 'route',
+    summary:
+      'Long-distance private car service between Boston, Dedham, Logan Airport and New York City, door to door in a comfortable sedan or SUV.',
+    notes:
+      'Drive times vary a lot with I-95 traffic, especially on Friday and Sunday afternoons, so we plan pickups around your appointment or flight.',
+  },
+  {
+    slug: 'td-garden-car-service',
+    name: 'TD Garden',
+    title: 'TD Garden Car Service from Dedham & Boston',
+    miles: '12',
+    minutes: '25–50 min',
+    kind: 'event',
+    summary:
+      'Private rides to and from TD Garden for Bruins and Celtics games and concerts, from Dedham, Logan Airport and across Greater Boston.',
+    notes:
+      'Game nights slow traffic around North Station, so book early and we will agree a pickup spot and time for your ride home.',
+  },
+  {
+    slug: 'fenway-park-car-service',
+    name: 'Fenway Park',
+    title: 'Fenway Park Car Service from Dedham & Boston',
+    miles: '10',
+    minutes: '20–45 min',
+    kind: 'event',
+    summary:
+      'Private rides to and from Fenway Park for Red Sox games and concerts, from Dedham, Logan Airport and the surrounding towns.',
+    notes:
+      'Streets around Kenmore Square close and congest on game days, so we plan the drop-off and your return pickup with you in advance.',
+  },
+  {
     slug: 'gillette-stadium-transportation',
     name: 'Gillette Stadium',
     title: 'Gillette Stadium Car Service from Dedham & Boston',
