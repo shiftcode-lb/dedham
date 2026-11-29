@@ -11,8 +11,10 @@ var TIME_ZONE = 'America/New_York';
 var SHARED_TOKEN = 'CHANGE-ME'; // must equal VITE_BOOKING_WEBHOOK_TOKEN
 var RIDE_MINUTES = 60;          // default event length
 // Reminders before pickup, in minutes. Push notification in the Calendar app:
-var REMINDER_MINUTES = [24 * 60, 2 * 60]; // 1 day before and 2 hours before
+var REMINDER_MINUTES = [24 * 60, 4 * 60]; // 1 day and 4 hours before
 // Add 2 * 24 * 60 above for a 2-day reminder too.
+// Reminders that ALSO arrive as an email (to the account that deployed this script).
+var EMAIL_REMINDER_MINUTES = [4 * 60];
 
 function doPost(e) {
   try {
@@ -55,6 +57,7 @@ function addEvent_(d, date, hour, kind) {
   });
   event.removeAllReminders();
   REMINDER_MINUTES.forEach(function (m) { event.addPopupReminder(m); });
+  EMAIL_REMINDER_MINUTES.forEach(function (m) { event.addEmailReminder(m); });
 }
 
 // "2026-11-20" + "18:30" -> Date in the business time zone.
