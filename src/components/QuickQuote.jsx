@@ -35,6 +35,7 @@ export default function QuickQuote() {
             <select className={field} name="car" defaultValue="sedan">
               <option value="sedan">Sedan (up to 3)</option>
               <option value="suv">SUV (3–6)</option>
+              <option value="sprinter">Sprinter (up to 14)</option>
             </select>
           </label>
           <button

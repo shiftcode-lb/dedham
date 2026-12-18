@@ -78,7 +78,7 @@ export default function Contact() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('coupon');
     // Quick-quote form on the home page and the price estimator send
-    // pickup / dropoff / when (datetime-local) / car (sedan|suv).
+    // pickup / dropoff / when (datetime-local) / car (sedan|suv|sprinter).
     const when = params.get('when') || '';
     const [date, time] = when.split('T');
     setForm((f) => ({
@@ -89,6 +89,7 @@ export default function Contact() {
       ...(/^\d{4}-\d{2}-\d{2}$/.test(date || '') && { pickupDate: date }),
       ...(/^\d{2}:\d{2}/.test(time || '') && { pickupHour: time.slice(0, 5) }),
       ...(params.get('car') === 'suv' && { carType: 'Luxury SUV (3-6 passengers)' }),
+      ...(params.get('car') === 'sprinter' && { carType: 'Mercedes-Benz Sprinter (Up to 14 passengers)' }),
     }));
   }, []);
 
@@ -507,6 +508,9 @@ export default function Contact() {
                     </option>
                     <option value="Luxury SUV (3-6 passengers)">
                       Luxury SUV (3-6 passengers)
+                    </option>
+                    <option value="Mercedes-Benz Sprinter (Up to 14 passengers)">
+                      Mercedes-Benz Sprinter (Up to 14 passengers)
                     </option>
                   </select>
                 </Field>
